@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hisab icon">
+  <defs>
+    <linearGradient id="bg-app-hisab" x1="6" y1="2" x2="58" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34d399"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-app-hisab)"/>
+  <circle cx="54" cy="8" r="22" fill="#fff" opacity=".10"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+  <rect x="11" y="17" width="38" height="30" rx="7" fill="#fff"/>
+  <rect x="18" y="32" width="5" height="8" rx="2" fill="#059669"/>
+  <rect x="26" y="27" width="5" height="13" rx="2" fill="#059669"/>
+  <rect x="34" y="22" width="5" height="18" rx="2" fill="#059669"/>
+  <circle cx="46" cy="41" r="10" fill="#fde68a" stroke="#047857" stroke-width="2.5"/>
+  <circle cx="46" cy="41" r="5" fill="none" stroke="#b45309" stroke-width="2"/>
+</svg>

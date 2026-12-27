@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FileNest icon">
+  <defs>
+    <linearGradient id="bg-app-filenest" x1="6" y1="2" x2="58" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bef264"/>
+      <stop offset="1" stop-color="#65a30d"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-app-filenest)"/>
+  <circle cx="54" cy="8" r="22" fill="#fff" opacity=".10"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+  <path d="M11 21a5 5 0 0 1 5-5h9.6l4.4 5H48a5 5 0 0 1 5 5v16.5a5 5 0 0 1-5 5H16a5 5 0 0 1-5-5V21z" fill="#14260a"/>
+  <path d="M22 32.5h20M22 38.5h13" stroke="#bef264" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="43" cy="38.5" r="2" fill="#bef264"/>
+</svg>

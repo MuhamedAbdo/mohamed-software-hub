@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Loop Notes icon">
+  <defs>
+    <linearGradient id="bg-app-loop-notes" x1="6" y1="2" x2="58" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0b63ce"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-app-loop-notes)"/>
+  <circle cx="54" cy="8" r="22" fill="#fff" opacity=".10"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+  <rect x="18" y="11" width="28" height="42" rx="6" fill="#fff"/>
+  <path d="M24 23h16M24 30h11" stroke="#0b6bb8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="36.5" cy="40" r="7" fill="#0b2f5c"/>
+  <path d="M33.4 40.2l2.2 2.2 4.2-4.6" fill="none" stroke="#d9f99d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

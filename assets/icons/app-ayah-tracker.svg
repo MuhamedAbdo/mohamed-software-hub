@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ayah Tracker icon">
+  <defs>
+    <linearGradient id="bg-app-ayah-tracker" x1="6" y1="2" x2="58" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#3730a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-app-ayah-tracker)"/>
+  <circle cx="54" cy="8" r="22" fill="#fff" opacity=".10"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+  <path d="M10 21c7.5-3.2 14.8-3 22 1.2v27c-7.2-4.2-14.5-4.4-22-1.2V21z" fill="#fff"/>
+  <path d="M54 21c-7.5-3.2-14.8-3-22 1.2v27c7.2-4.2 14.5-4.4 22-1.2V21z" fill="#e0e7ff"/>
+  <path d="M32 22.5v26.5" stroke="#4338ca" stroke-opacity=".3" stroke-width="2"/>
+  <path d="M15.5 30c4-1.2 7.5-1.2 11 .2M15.5 36c4-1.2 7.5-1.2 11 .2" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M41 19h6v15l-3-2.6-3 2.6V19z" fill="#fbbf24"/>
+</svg>

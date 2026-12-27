@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "catalogUpdatedAt": "2026-12-27",
+    "demo": true
+  },
+  "apps": [
+    {
+      "id": "deskflow",
+      "name": "DeskFlow",
+      "description": "A keyboard-first workspace launcher that keeps your files, notes, and daily shortcuts one keystroke away.",
+      "icon": "assets/icons/app-deskflow.svg",
+      "platform": "windows",
+      "version": "3.0.2",
+      "releaseDate": "2026-12-22",
+      "fileSize": "46.5 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/deskflow-v3.0.2/DeskFlow-3.0.2.exe",
+      "changelog": [
+        "New command palette with fuzzy search across files, folders, and saved shortcuts.",
+        "Added workspace profiles that restore a full set of folders and notes in one action.",
+        "Reworked the settings screen and reduced idle memory usage by roughly 30%.",
+        "Fixed a bug where pinned shortcuts could disappear after a restart."
+      ],
+      "demo": true
+    },
+    {
+      "id": "loop-notes",
+      "name": "Loop Notes",
+      "description": "A fast, offline-first notes app for quick thoughts, checklists, and daily plans that stay in sync on your device.",
+      "icon": "assets/icons/app-loop-notes.svg",
+      "platform": "android",
+      "version": "2.1.0",
+      "releaseDate": "2026-12-20",
+      "fileSize": "14.8 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/loop-notes-v2.1.0/LoopNotes-2.1.0.apk",
+      "changelog": [
+        "Introduced color labels and drag-and-drop sorting for checklists.",
+        "Added a compact home-screen widget for pinned notes.",
+        "Improved search speed on devices with large note collections.",
+        "Fixed an edge case where long notes could be truncated after editing."
+      ],
+      "demo": true
+    },
+    {
+      "id": "filenest",
+      "name": "FileNest",
+      "description": "An intelligent file organiser that sorts downloads, groups related files, and keeps project folders tidy.",
+      "icon": "assets/icons/app-filenest.svg",
+      "platform": "linux",
+      "version": "1.5.0",
+      "releaseDate": "2026-12-15",
+      "fileSize": "54.1 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/filenest-v1.5.0/FileNest-1.5.0.AppImage",
+      "changelog": [
+        "Added custom sorting rules based on file name, extension, and age.",
+        "New preview mode lets you review planned moves before applying them.",
+        "Added a dry-run report that can be exported as a plain text file.",
+        "Improved detection of duplicate files across nested folders."
+      ],
+      "demo": true
+    },
+    {
+      "id": "invoice-craft",
+      "name": "Invoice Craft",
+      "description": "Create clean, professional invoices, save repeat clients, and export polished PDF documents in seconds.",
+      "icon": "assets/icons/app-invoice-craft.svg",
+      "platform": "windows",
+      "version": "1.8.0",
+      "releaseDate": "2026-12-11",
+      "fileSize": "62.4 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/invoice-craft-v1.8.0/InvoiceCraft-1.8.0.msi",
+      "changelog": [
+        "Added reusable client profiles with automatic address and tax details.",
+        "Introduced three new minimal invoice templates.",
+        "PDF exports now include clickable payment links and a custom footer.",
+        "Fixed rounding differences on invoices with mixed tax rates."
+      ],
+      "demo": true
+    },
+    {
+      "id": "hisab",
+      "name": "Hisab",
+      "description": "A private expense tracker for everyday spending, monthly budgets, and clear summaries without linking a bank account.",
+      "icon": "assets/icons/app-hisab.svg",
+      "platform": "android",
+      "version": "1.3.4",
+      "releaseDate": "2026-12-09",
+      "fileSize": "21.3 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/hisab-v1.3.4/Hisab-1.3.4.apk",
+      "changelog": [
+        "Added monthly budget limits with a gentle warning at 80% and 100%.",
+        "New category breakdown screen with simple, readable charts.",
+        "Enabled CSV export for backing up your transaction history.",
+        "Improved right-to-left layout across all screens."
+      ],
+      "demo": true
+    },
+    {
+      "id": "clipdock",
+      "name": "ClipDock",
+      "description": "A lightweight clipboard history manager for developers and writers, with instant search and safe pinning.",
+      "icon": "assets/icons/app-clipdock.svg",
+      "platform": "linux",
+      "version": "0.9.6",
+      "releaseDate": "2026-12-05",
+      "fileSize": "9.7 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/clipdock-v0.9.6/clipdock_0.9.6_amd64.deb",
+      "changelog": [
+        "Added a quick-paste overlay with keyboard navigation.",
+        "Pinned clips are now kept separate from automatic history.",
+        "Introduced an option to ignore clipboard entries from password managers.",
+        "Fixed a crash when copying very large images."
+      ],
+      "demo": true
+    },
+    {
+      "id": "snapvault",
+      "name": "SnapVault",
+      "description": "A portable backup utility for scheduled folder snapshots, versioned archives, and one-click restores.",
+      "icon": "assets/icons/app-snapvault.svg",
+      "platform": "windows",
+      "version": "2.2.1",
+      "releaseDate": "2026-11-30",
+      "fileSize": "28.9 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/snapvault-v2.2.1/SnapVault-2.2.1-win64.zip",
+      "changelog": [
+        "Added incremental snapshots so repeated backups finish faster.",
+        "Restore preview now shows exactly which files will be replaced.",
+        "Backup jobs can run quietly in the system tray.",
+        "Fixed an issue with long file paths on deeply nested folders."
+      ],
+      "demo": true
+    },
+    {
+      "id": "ayah-tracker",
+      "name": "Ayah Tracker",
+      "description": "A calm daily companion for tracking Qur'an reading and memorisation goals with gentle, flexible reminders.",
+      "icon": "assets/icons/app-ayah-tracker.svg",
+      "platform": "android",
+      "version": "1.0.8",
+      "releaseDate": "2026-11-27",
+      "fileSize": "17.2 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/ayah-tracker-v1.0.8/AyahTracker-1.0.8.apk",
+      "changelog": [
+        "Added weekly and monthly reading goals with progress insights.",
+        "New review queue for passages you want to revisit more often.",
+        "Reminders can now be scheduled relative to Fajr and Maghrib.",
+        "Polished the Arabic interface and fixed a date rollover bug."
+      ],
+      "demo": true
+    },
+    {
+      "id": "loglens",
+      "name": "LogLens",
+      "description": "A focused log viewer for Linux that highlights errors, groups repeated events, and follows files in real time.",
+      "icon": "assets/icons/app-loglens.svg",
+      "platform": "linux",
+      "version": "1.1.3",
+      "releaseDate": "2026-11-22",
+      "fileSize": "11.2 MB",
+      "downloadUrl": "https://github.com/your-github-username/mohamed-software-hub-releases/releases/download/loglens-v1.1.3/loglens-1.1.3-1.x86_64.rpm",
+      "changelog": [
+        "Added live filtering by log level, keyword, and time range.",
+        "Repeated events are now grouped with an occurrence counter.",
+        "Introduced a high-contrast color scheme for bright environments.",
+        "Fixed timestamp parsing for logs written in ISO-8601 format."
+      ],
+      "demo": true
+    }
+  ]
+}

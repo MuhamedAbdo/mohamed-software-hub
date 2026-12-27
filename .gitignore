@@ -1,0 +1,44 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Local environment, secrets & tooling
+.env
+.env.*
+*.local
+.dev.vars
+*.pem
+*.key
+*.p12
+.wrangler/
+node_modules/
+*.log
+.cache/
+
+# Release binaries belong in GitHub Releases, never in this repository
+*.apk
+*.APK
+*.aab
+*.exe
+*.EXE
+*.msi
+*.MSI
+*.msix
+*.dmg
+*.pkg
+*.AppImage
+*.appimage
+*.deb
+*.rpm
+*.flatpak
+*.snap
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tar.xz
+*.tgz
