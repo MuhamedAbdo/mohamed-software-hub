@@ -1,24 +1,45 @@
-import { applyTranslations, t } from './i18n.js';
-import { escapeHtml, formatDate, getAppById, loadCatalog } from './store.js';
+import { initI18n, t, withLocale } from './i18n.js';
+import {
+  appPlatforms,
+  catalogErrorMessage,
+  escapeHtml,
+  formatDate,
+  getAppById,
+  getAppContent,
+  isMultiPlatformApp,
+  loadCatalog,
+} from './store.js';
 import {
   ICONS,
   appCard,
   downloadControl,
   initDownloadFeedback,
-  platformBadge,
+  platformBadges,
   platformIcon,
   sampleBadge,
 } from './ui.js';
 
 const root = document.getElementById('detail-root');
 
+const state = {
+  status: 'loading',
+  apps: [],
+  app: null,
+  error: null,
+};
+
 function setDocumentMeta(titleName, description) {
   document.title = t('details.metaTitle', { name: titleName });
   const meta = document.querySelector('meta[name="description"]');
   if (meta && description) meta.setAttribute('content', description);
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', t('details.metaTitle', { name: titleName }));
+  const ogDescription = document.querySelector('meta[property="og:description"]');
+  if (ogDescription && description) ogDescription.setAttribute('content', description);
 }
 
 function renderLoading() {
+  state.status = 'loading';
   root.setAttribute('aria-busy', 'true');
   root.innerHTML = `<div class="release-skeleton" aria-hidden="true">
       <div class="release-skeleton-copy">
@@ -30,28 +51,118 @@ function renderLoading() {
       <div class="skeleton skeleton-download"></div>
     </div>
     <p class="sr-only">${escapeHtml(t('details.loading'))}</p>`;
+  setDocumentMeta(t('details.loadingName'), t('details.loadingDescription'));
+}
+
+function platformDownloadOption(app, variant, content) {
+  const platformLabel = t(`platform.${variant.platform}`);
+  const optionId = `download-${variant.platform}`;
+  const dateLabel = formatDate(variant.releaseDate);
+  const comingSoon = app.comingSoon === true;
+  const pending = !app.demo && !comingSoon && !variant.downloadable;
+
+  return `<section class="platform-download platform-${escapeHtml(variant.platform)}" data-platform="${escapeHtml(variant.platform)}" aria-labelledby="${optionId}-title">
+    <div class="platform-download-head">
+      <div class="platform-download-heading">
+        <span class="download-platform platform-${escapeHtml(variant.platform)}">${platformIcon(variant.platform)}</span>
+        <div>
+          <h3 class="platform-download-name" id="${optionId}-title">${escapeHtml(platformLabel)}</h3>
+          <p class="platform-download-version mono" dir="ltr"><bdi>v${escapeHtml(variant.version)}</bdi></p>
+        </div>
+      </div>
+      <span class="format-pill" dir="ltr">${escapeHtml(variant.formatLabel)}</span>
+    </div>
+
+    <dl class="platform-download-meta">
+      <div>
+        <dt>${escapeHtml(t('card.updated'))}</dt>
+        <dd><time datetime="${escapeHtml(variant.releaseDate)}">${escapeHtml(dateLabel)}</time></dd>
+      </div>
+      <div>
+        <dt>${escapeHtml(t('card.size'))}</dt>
+        <dd><bdi dir="ltr">${escapeHtml(variant.fileSize)}</bdi></dd>
+      </div>
+    </dl>
+
+    <div class="download-file">
+      <div class="download-file-text">
+        <span class="download-file-label">${escapeHtml(t('details.file'))}</span>
+        <span class="download-file-name mono" title="${escapeHtml(variant.fileName)}" dir="ltr"><bdi>${escapeHtml(variant.fileName)}</bdi></span>
+      </div>
+    </div>
+
+    ${downloadControl({ ...variant, name: content.name, comingSoon }, {
+      label: t('details.downloadFormat', { format: variant.formatLabel }),
+      ariaLabel: t('details.downloadAria', {
+        name: content.name,
+        version: variant.version,
+        platform: platformLabel,
+      }),
+      className: 'btn btn-primary btn-download btn-block',
+      unavailableTitle: comingSoon
+        ? t('card.comingSoonTitle', { name: content.name })
+        : t('details.downloadPendingTitle'),
+    })}
+    ${comingSoon ? '' : pending ? `<div class="download-callout">
+        <strong>${escapeHtml(t('details.downloadPendingTitle'))}</strong>
+        <p>${escapeHtml(t('details.downloadPendingBody'))}</p>
+      </div>` : ''}
+  </section>`;
+}
+
+function multiDownloadPanel(app) {
+  const content = getAppContent(app);
+  const comingSoon = app.comingSoon === true;
+  const anyDownloadable = !comingSoon && app.platforms.some((variant) => variant.downloadable);
+
+  return `<aside class="download-card is-multi${comingSoon ? ' is-coming-soon' : ''}" id="downloads" aria-labelledby="download-title">
+    <div class="download-card-head">
+      <div>
+        <p class="download-eyebrow">${ICONS.cloudDownload}<span id="download-title">${escapeHtml(t('details.downloadTitleMulti'))}</span></p>
+        <p class="download-sub">${escapeHtml(t(comingSoon ? 'details.downloadSubtitleComingSoon' : 'details.downloadSubtitleMulti'))}</p>
+      </div>
+    </div>
+    ${comingSoon ? `<div class="download-callout is-coming-soon">
+        <strong>${escapeHtml(t('details.comingSoonTitle'))}</strong>
+        <p>${escapeHtml(t('details.comingSoonBody', { name: content.name }))}</p>
+      </div>` : ''}
+    <div class="download-options">
+      ${app.platforms.map((variant) => platformDownloadOption(app, variant, content)).join('')}
+    </div>
+    ${anyDownloadable ? `<p class="download-note">${ICONS.shieldCheck}<span>${escapeHtml(t('details.directNote'))}</span></p>` : ''}
+  </aside>`;
 }
 
 function downloadPanel(app) {
+  if (isMultiPlatformApp(app)) return multiDownloadPanel(app);
+
+  const content = getAppContent(app);
+  const comingSoon = app.comingSoon === true;
   const demoCallout = app.demo
     ? `<div class="download-callout">
         <strong>${escapeHtml(t('details.demoTitle'))}</strong>
         <p>${escapeHtml(t('details.demoBody'))}</p>
       </div>`
     : '';
+  const comingSoonCallout = comingSoon
+    ? `<div class="download-callout is-coming-soon">
+        <strong>${escapeHtml(t('details.comingSoonTitle'))}</strong>
+        <p>${escapeHtml(t('details.comingSoonBody', { name: content.name }))}</p>
+      </div>`
+    : '';
   const invalidCallout =
-    !app.demo && !app.downloadable
+    !comingSoon && !app.demo && !app.downloadable
       ? `<div class="download-callout is-error">
           <strong>${escapeHtml(t('card.unavailable'))}</strong>
           <p>${escapeHtml(t('card.unavailableTitle'))}</p>
         </div>`
       : '';
 
-  return `<aside class="download-card${app.demo ? ' is-demo' : ''}" aria-labelledby="download-title">
+  return `<aside class="download-card${app.demo ? ' is-demo' : ''}${comingSoon ? ' is-coming-soon' : ''}" aria-labelledby="download-title">
     <div class="download-card-head">
       <div>
         <p class="download-eyebrow">${ICONS.cloudDownload}<span id="download-title">${escapeHtml(t('details.downloadTitle'))}</span></p>
-        <p class="download-sub">${escapeHtml(t('details.downloadSubtitle'))}</p>
+        <p class="download-sub">${escapeHtml(t(comingSoon ? 'details.downloadSubtitleComingSoon' : 'details.downloadSubtitle'))}</p>
       </div>
       <span class="download-platform platform-${escapeHtml(app.platform)}">${platformIcon(app.platform)}</span>
     </div>
@@ -59,42 +170,144 @@ function downloadPanel(app) {
     <div class="download-file">
       <div class="download-file-text">
         <span class="download-file-label">${escapeHtml(t('details.file'))}</span>
-        <span class="download-file-name mono" title="${escapeHtml(app.fileName)}">${escapeHtml(app.fileName)}</span>
+        <span class="download-file-name mono" title="${escapeHtml(app.fileName)}" dir="ltr"><bdi>${escapeHtml(app.fileName)}</bdi></span>
       </div>
-      <span class="format-pill">${escapeHtml(app.formatLabel)}</span>
+      <span class="format-pill" dir="ltr">${escapeHtml(app.formatLabel)}</span>
     </div>
 
-    ${downloadControl(app, {
+    ${downloadControl({ ...app, name: content.name, comingSoon }, {
       label: t('details.downloadVersion', { version: app.version }),
       ariaLabel: t('details.downloadAria', {
-        name: app.name,
+        name: content.name,
         version: app.version,
         platform: t(`platform.${app.platform}`),
       }),
       className: 'btn btn-primary btn-large btn-download btn-block',
+      unavailableTitle: comingSoon
+        ? t('card.comingSoonTitle', { name: content.name })
+        : undefined,
     })}
 
-    <p class="download-note">${ICONS.shieldCheck}<span>${escapeHtml(t('details.directNote'))}</span></p>
-    ${demoCallout}
+    ${comingSoon ? comingSoonCallout : `<p class="download-note">${ICONS.shieldCheck}<span>${escapeHtml(t('details.directNote'))}</span></p>`}
+    ${comingSoon ? '' : demoCallout}
     ${invalidCallout}
   </aside>`;
 }
 
+function multiContentSections(app, content) {
+  const sections = [];
+  const platforms = appPlatforms(app);
+
+  if (content.highlights.length) {
+    sections.push(`<section class="release-notes" aria-labelledby="highlights-title">
+      <div class="release-notes-head">
+        <div>
+          <p class="eyebrow">${escapeHtml(t('details.highlightsEyebrow'))}</p>
+          <h2 id="highlights-title">${escapeHtml(t('details.highlightsTitle'))}</h2>
+        </div>
+      </div>
+      <ul class="changelog-list">
+        ${content.highlights
+          .map(
+            (item) =>
+              `<li><span class="changelog-check" aria-hidden="true">${ICONS.check}</span><span dir="auto">${escapeHtml(item)}</span></li>`,
+          )
+          .join('')}
+      </ul>
+    </section>`);
+  }
+
+  const notedPlatforms = platforms.filter((platform) => content.platformNotes[platform]);
+  if (notedPlatforms.length) {
+    sections.push(`<section class="release-notes" aria-labelledby="platform-notes-title">
+      <div class="release-notes-head">
+        <div>
+          <p class="eyebrow">${escapeHtml(t('details.platformCompareEyebrow'))}</p>
+          <h2 id="platform-notes-title">${escapeHtml(t('details.platformCompareTitle'))}</h2>
+        </div>
+      </div>
+      <div class="platform-notes-grid">
+        ${notedPlatforms
+          .map(
+            (platform) => `<article class="platform-note platform-${escapeHtml(platform)}">
+              <h3 class="platform-note-title">${platformIcon(platform)}<span>${escapeHtml(t(`platform.${platform}`))}</span></h3>
+              <p dir="auto">${escapeHtml(content.platformNotes[platform])}</p>
+            </article>`,
+          )
+          .join('')}
+      </div>
+    </section>`);
+  }
+
+  if (content.onlineNote) {
+    sections.push(`<section class="release-notes" aria-labelledby="online-title">
+      <div class="release-notes-head">
+        <div>
+          <p class="eyebrow">${escapeHtml(t('details.onlineEyebrow'))}</p>
+          <h2 id="online-title">${escapeHtml(t('details.onlineTitle'))}</h2>
+        </div>
+      </div>
+      <p class="release-online-note" dir="auto">${escapeHtml(content.onlineNote)}</p>
+    </section>`);
+  }
+
+  const variantsWithNotes = app.platforms.filter(
+    (variant) => Array.isArray(variant.changelog) && variant.changelog.length,
+  );
+  if (variantsWithNotes.length) {
+    sections.push(`<section class="release-notes" aria-labelledby="release-notes-title">
+      <div class="release-notes-head">
+        <div>
+          <p class="eyebrow">${escapeHtml(t('details.notesEyebrow'))}</p>
+          <h2 id="release-notes-title">${escapeHtml(t('details.multiNotesTitle'))}</h2>
+        </div>
+      </div>
+      <div class="platform-changelogs">
+        ${variantsWithNotes
+          .map(
+            (variant) => `<div class="platform-changelog">
+              <h3 class="platform-changelog-title">${escapeHtml(t(`platform.${variant.platform}`))} · <bdi dir="ltr">v${escapeHtml(variant.version)}</bdi></h3>
+              <ul class="changelog-list">
+                ${variant.changelog
+                  .map(
+                    (item) =>
+                      `<li><span class="changelog-check" aria-hidden="true">${ICONS.check}</span><span dir="auto">${escapeHtml(item)}</span></li>`,
+                  )
+                  .join('')}
+              </ul>
+            </div>`,
+          )
+          .join('')}
+      </div>
+    </section>`);
+  }
+
+  return sections.join('');
+}
+
 function relatedSection(app, apps) {
-  const platformLabel = t(`platform.${app.platform}`);
+  const platforms = appPlatforms(app);
   const related = apps
-    .filter((item) => item.platform === app.platform && item.id !== app.id)
+    .filter(
+      (item) =>
+        item.id !== app.id &&
+        appPlatforms(item).some((platform) => platforms.includes(platform)),
+    )
     .slice(0, 3);
 
   if (!related.length) return '';
+
+  const title = isMultiPlatformApp(app)
+    ? t('details.relatedTitleMulti')
+    : t('details.relatedTitle', { platform: t(`platform.${platforms[0]}`) });
 
   return `<section class="related" aria-labelledby="related-title">
     <div class="related-head">
       <div>
         <p class="eyebrow">${escapeHtml(t('details.relatedEyebrow'))}</p>
-        <h2 id="related-title">${escapeHtml(t('details.relatedTitle', { platform: platformLabel }))}</h2>
+        <h2 id="related-title">${escapeHtml(title)}</h2>
       </div>
-      <a class="text-link" href="index.html#apps">
+      <a class="text-link" href="${escapeHtml(withLocale('index.html#apps'))}">
         <span>${escapeHtml(t('details.viewAll'))}</span>${ICONS.arrowRight}
       </a>
     </div>
@@ -103,7 +316,68 @@ function relatedSection(app, apps) {
 }
 
 function renderApp(app, apps) {
+  const content = getAppContent(app);
+  const multi = isMultiPlatformApp(app);
+  const platforms = appPlatforms(app);
   const dateLabel = formatDate(app.releaseDate);
+
+  const facts = multi
+    ? `<dl class="release-facts">
+        <div class="fact">
+          <dt>${escapeHtml(t('details.factPlatforms'))}</dt>
+          <dd>${platforms.map((platform) => escapeHtml(t(`platform.${platform}`))).join(' · ')}</dd>
+        </div>
+        <div class="fact">
+          <dt>${escapeHtml(t('details.factUpdated'))}</dt>
+          <dd><time datetime="${escapeHtml(app.releaseDate)}">${escapeHtml(dateLabel)}</time></dd>
+        </div>
+        <div class="fact">
+          <dt>${escapeHtml(t('details.factTotalSize'))}</dt>
+          <dd><bdi dir="ltr">${escapeHtml(app.fileSize)}</bdi></dd>
+        </div>
+        <div class="fact">
+          <dt>${escapeHtml(t('details.factFormat'))}</dt>
+          <dd><bdi dir="ltr">${escapeHtml(app.formatLabel)}</bdi></dd>
+        </div>
+      </dl>`
+    : `<dl class="release-facts">
+        <div class="fact">
+          <dt>${escapeHtml(t('details.factVersion'))}</dt>
+          <dd class="mono"><bdi dir="ltr">v${escapeHtml(app.version)}</bdi></dd>
+        </div>
+        <div class="fact">
+          <dt>${escapeHtml(t('details.factUpdated'))}</dt>
+          <dd><time datetime="${escapeHtml(app.releaseDate)}">${escapeHtml(dateLabel)}</time></dd>
+        </div>
+        <div class="fact">
+          <dt>${escapeHtml(t('details.factSize'))}</dt>
+          <dd><bdi dir="ltr">${escapeHtml(app.fileSize)}</bdi></dd>
+        </div>
+        <div class="fact">
+          <dt>${escapeHtml(t('details.factFormat'))}</dt>
+          <dd><bdi dir="ltr">${escapeHtml(app.formatLabel)}</bdi></dd>
+        </div>
+      </dl>`;
+
+  const contentSections = multi
+    ? multiContentSections(app, content)
+    : `<section class="release-notes" aria-labelledby="release-notes-title">
+        <div class="release-notes-head">
+          <div>
+            <p class="eyebrow">${escapeHtml(t('details.notesEyebrow'))}</p>
+            <h2 id="release-notes-title">${escapeHtml(t('details.whatsNew', { version: app.version }))}</h2>
+          </div>
+          <p class="release-notes-date">${escapeHtml(t('details.released', { date: dateLabel }))}</p>
+        </div>
+        <ul class="changelog-list">
+          ${app.changelog
+            .map(
+              (item) =>
+                `<li><span class="changelog-check" aria-hidden="true">${ICONS.check}</span><span dir="auto">${escapeHtml(item)}</span></li>`,
+            )
+            .join('')}
+        </ul>
+      </section>`;
 
   root.innerHTML = `<article class="release">
     <header class="release-hero">
@@ -111,76 +385,51 @@ function renderApp(app, apps) {
         <div class="release-identity">
           <img class="release-icon" src="${escapeHtml(app.icon)}" alt="" width="88" height="88">
           <div class="release-badges">
-            ${platformBadge(app.platform)}
+            ${platformBadges(app)}
+            ${app.comingSoon ? `<span class="coming-soon-badge">${escapeHtml(t('card.comingSoon'))}</span>` : ''}
             ${app.demo ? sampleBadge() : ''}
           </div>
         </div>
 
-        <h1 class="release-title">${escapeHtml(app.name)}</h1>
-        <p class="release-lead">${escapeHtml(app.description)}</p>
+        <h1 class="release-title" dir="auto">${escapeHtml(content.name)}</h1>
+        <p class="release-lead" dir="auto">${escapeHtml(content.description)}</p>
+        ${content.dedication ? `<p class="release-dedication" dir="auto">${escapeHtml(content.dedication)}</p>` : ''}
+        ${content.interfaceNote ? `<p class="release-interface-note" dir="auto">${escapeHtml(content.interfaceNote)}</p>` : ''}
 
-        <dl class="release-facts">
-          <div class="fact">
-            <dt>${escapeHtml(t('details.factVersion'))}</dt>
-            <dd class="mono">v${escapeHtml(app.version)}</dd>
-          </div>
-          <div class="fact">
-            <dt>${escapeHtml(t('details.factUpdated'))}</dt>
-            <dd><time datetime="${escapeHtml(app.releaseDate)}">${escapeHtml(dateLabel)}</time></dd>
-          </div>
-          <div class="fact">
-            <dt>${escapeHtml(t('details.factSize'))}</dt>
-            <dd>${escapeHtml(app.fileSize)}</dd>
-          </div>
-          <div class="fact">
-            <dt>${escapeHtml(t('details.factFormat'))}</dt>
-            <dd>${escapeHtml(app.formatLabel)}</dd>
-          </div>
-        </dl>
+        ${facts}
       </div>
 
       ${downloadPanel(app)}
     </header>
 
-    <section class="release-notes" aria-labelledby="release-notes-title">
-      <div class="release-notes-head">
-        <div>
-          <p class="eyebrow">${escapeHtml(t('details.notesEyebrow'))}</p>
-          <h2 id="release-notes-title">${escapeHtml(t('details.whatsNew', { version: app.version }))}</h2>
-        </div>
-        <p class="release-notes-date">${escapeHtml(t('details.released', { date: dateLabel }))}</p>
-      </div>
-      <ul class="changelog-list">
-        ${app.changelog
-          .map(
-            (item) =>
-              `<li><span class="changelog-check" aria-hidden="true">${ICONS.check}</span><span>${escapeHtml(item)}</span></li>`,
-          )
-          .join('')}
-      </ul>
-    </section>
+    ${contentSections}
 
     ${relatedSection(app, apps)}
   </article>`;
 
   root.setAttribute('aria-busy', 'false');
-  setDocumentMeta(
-    app.name,
-    t('details.metaDescription', {
-      name: app.name,
-      version: app.version,
-      platform: t(`platform.${app.platform}`),
-      description: app.description,
-    }),
-  );
+  const description = multi
+    ? t(app.comingSoon ? 'details.metaDescriptionComingSoonMulti' : 'details.metaDescriptionMulti', {
+        name: content.name,
+        platforms: platforms.map((platform) => t(`platform.${platform}`)).join(' · '),
+        description: content.description,
+      })
+    : t(app.comingSoon ? 'details.metaDescriptionComingSoon' : 'details.metaDescription', {
+        name: content.name,
+        version: app.version,
+        platform: t(`platform.${app.platform}`),
+        description: content.description,
+      });
+  setDocumentMeta(content.name, description);
 }
 
 function renderNotFound() {
+  state.status = 'not-found';
   root.innerHTML = `<section class="state-panel state-panel-page">
     <p class="eyebrow">${escapeHtml(t('details.notFoundEyebrow'))}</p>
     <h1>${escapeHtml(t('details.notFoundTitle'))}</h1>
     <p>${escapeHtml(t('details.notFoundBody'))}</p>
-    <a class="btn btn-primary btn-large" href="index.html#apps">
+    <a class="btn btn-primary btn-large" href="${escapeHtml(withLocale('index.html#apps'))}">
       ${ICONS.arrowLeft}<span>${escapeHtml(t('details.notFoundAction'))}</span>
     </a>
   </section>`;
@@ -189,6 +438,7 @@ function renderNotFound() {
 }
 
 function renderError(error) {
+  state.status = 'error';
   root.innerHTML = `<section class="state-panel state-panel-page state-panel-error" role="alert">
     <div class="state-icon" aria-hidden="true">${ICONS.refresh}</div>
     <h1>${escapeHtml(t('details.errorTitle'))}</h1>
@@ -197,11 +447,11 @@ function renderError(error) {
       <button type="button" class="btn btn-primary" data-action="retry-load">
         ${ICONS.refresh}<span>${escapeHtml(t('catalog.retry'))}</span>
       </button>
-      <a class="btn btn-ghost" href="index.html#apps">
+      <a class="btn btn-ghost" href="${escapeHtml(withLocale('index.html#apps'))}">
         ${ICONS.arrowLeft}<span>${escapeHtml(t('details.notFoundAction'))}</span>
       </a>
     </div>
-    ${error?.message ? `<p class="state-detail">${escapeHtml(error.message)}</p>` : ''}
+    <p class="state-detail">${escapeHtml(catalogErrorMessage(error))}</p>
   </section>`;
   root.setAttribute('aria-busy', 'false');
   setDocumentMeta(t('details.errorTitle'), t('catalog.errorBody'));
@@ -222,10 +472,27 @@ async function load() {
       renderNotFound();
       return;
     }
+    state.apps = apps;
+    state.app = app;
+    state.error = null;
+    state.status = 'ready';
     renderApp(app, apps);
   } catch (error) {
     console.error('[Mohamed Software Hub] Failed to load release:', error);
+    state.error = error;
     renderError(error);
+  }
+}
+
+function handleLocaleChange() {
+  if (state.status === 'ready' && state.app) {
+    renderApp(state.app, state.apps);
+  } else if (state.status === 'not-found') {
+    renderNotFound();
+  } else if (state.status === 'error') {
+    renderError(state.error);
+  } else {
+    renderLoading();
   }
 }
 
@@ -233,6 +500,7 @@ root.addEventListener('click', (event) => {
   if (event.target.closest('[data-action="retry-load"]')) load();
 });
 
-applyTranslations();
+initI18n();
 initDownloadFeedback();
+window.addEventListener('localechange', handleLocaleChange);
 load();

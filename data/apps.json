@@ -1,10 +1,94 @@
 {
   "meta": {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "catalogUpdatedAt": "2026-12-27",
     "demo": true
   },
   "apps": [
+    {
+      "id": "zaad",
+      "name": "زاد",
+      "description": "زاد — مواقيتك وقرآنك ومكتبتك الإسلامية في تطبيق واحد. تطبيق إسلامي شامل يجمع مواقيت الصلاة والأذان، والمصحف كاملًا مع التفسير، والحديث والفقه والأذكار والموسوعة الإسلامية، بواجهة عربية بالكامل، ومتاح لمنصتي Android وWindows.",
+      "icon": "assets/icons/app-zaad.png",
+      "demo": false,
+      "comingSoon": true,
+      "localized": {
+        "ar": {
+          "name": "زاد",
+          "description": "زاد — مواقيتك وقرآنك ومكتبتك الإسلامية في تطبيق واحد. تطبيق إسلامي شامل يجمع مواقيت الصلاة والأذان، والمصحف كاملًا مع التفسير، والحديث والفقه والأذكار والموسوعة الإسلامية، بواجهة عربية بالكامل، ومتاح لمنصتي Android وWindows.",
+          "dedication": "صدقة جارية لروح المرحوم عبدالعال حسن عبدالعال بإذن الله.",
+          "interfaceNote": "واجهة تطبيق زاد عربية بالكامل، ولا تتوفر واجهة إنجليزية.",
+          "highlights": [
+            "مواقيت الصلاة: ستة مواقيت يومية مع عدّاد تنازلي مباشر بالثانية، وتحديد الموقع تلقائيًا عبر GPS أو يدويًا، وتسع طرق حساب (المصرية، تركيا Diyanet، كراتشي، أم القرى، رابطة العالم الإسلامي، ISNA، دبي، الكويت، قطر)، ومذهب العصر، والتوقيت الصيفي، وتعديلات يدوية ±15 دقيقة لكل صلاة أو عالميًا.",
+            "الأذان: مكتبة أصوات مدمجة من مكة والمدينة وقراء معروفين، ومكتبة سحابية للمعاينة والتحميل، وإمكانية اختيار مؤذن موحّد أو مؤذن مستقل لكل صلاة مع تفعيل أو تعطيل الأذان.",
+            "القرآن الكريم: مصحف المدينة كاملًا في 604 صفحات يعمل دون اتصال، بوضعين أفقي ومستمر، واستئناف آخر صفحة، وفهرس 114 سورة و30 جزءًا، والانتقال إلى أي صفحة، ووضع القراءة الليلية، وبحث ذكي يتجاهل التشكيل ويوحّد الهمزات والألف والياء.",
+            "التلاوة والتفسير: ستة قراء (عبد الباسط، العفاسي، الحصري، المعيقلي، المنشاوي، الدوسري) مع تكرار الآية أو السورة والانتقال التلقائي للسورة التالية، وتظليل الآية، والتحكم بالتقديم والتأخير ±10 ثوانٍ، وفتح التفسير عند الضغط على الآية، وتنزيل السور للاستماع دون اتصال.",
+            "المكتبة الصوتية: مكتبة تلاوات واسعة يمكن البحث فيها بالاسم، وصفحة لكل قارئ بروايته وسوره، وتنزيل سورة واحدة أو جميع السور مع إلغاء واستئناف، وإذاعات قرآنية مباشرة مع بحث وتشغيل في الخلفية وإيقاف التلاوة عند بدء الإذاعة.",
+            "الحديث النبوي: تسعة كتب حديث كاملة مدمجة تعمل دون اتصال (البخاري، مسلم، أبو داود، الترمذي، النسائي، ابن ماجه، موطأ مالك، مسند أحمد، سنن الدارمي)، وبحث فوري بالرقم أو النص يتجاهل التشكيل ويبرز النتائج، وشرح الحديث، والنسخ والمشاركة، والمفضلة، وحديث اليوم.",
+            "الفقه: 23 كتابًا و1221 سؤالًا وجوابًا تشمل الطهارة والصلاة والجنائز والزكاة والصيام والحج والعمرة والأسرة والمعاملات والمواريث والقضايا المعاصرة وغيرها، مع بحث في السؤال والجواب والوسوم، وذكر الدليل عند توفره، والمفضلة والنسخ والمشاركة.",
+            "الأذكار والتسبيح: 12 فئة و198 ذكرًا مع عدّاد وهدف واهتزاز لكل ذكر، وتقدم لكل قسم، وفضل الذكر ومصدره، والنسخ وحفظ التقدم، وتصفير تلقائي للصباح والمساء منتصف الليل، ومسبحة إلكترونية خشبية بعدّاد رئيسي وعدّاد يومي واهتزاز وصوت نقرة وحفظ تلقائي.",
+            "الموسوعة الإسلامية: خط زمني تفاعلي للسيرة النبوية من 46 محطة على 3 مراحل، و27 غزوة و47 سرية (74 حدثًا)، و59 صحابيًا، و68 حدثًا من التاريخ الإسلامي عبر 9 عصور، مع البحث والتصفية والملخصات والدروس والمصادر.",
+            "أسماء الله الحسنى: 100 اسم مع شرح عربي وترجمة إنجليزية وتركية لكل اسم، وعرض شبكي أو قائمة، وصفحة تفصيلية مزخرفة لكل اسم.",
+            "التقويم والمناسبات: تقويم هجري وميلادي مزدوج مع تعديل هجري، و30 مناسبة إسلامية مدمجة مع الوصف وتنبيهات الصيام لبعضها، وإمكانية إضافة مناسبات هجرية أو ميلادية وحذفها، وعدّاد للمناسبات الرئيسية في الشاشة الرئيسية.",
+            "القبلة (على Android فقط): بوصلة مباشرة مع مؤشر دوّار وتوهّج واهتزاز ورسالة عند الاقتراب ضمن 2.5 درجة، ودليل معايرة، والرجوع إلى آخر موقع محفوظ عند تعذّر تحديد الموقع.",
+            "الإعدادات: الوضع الداكن والفاتح، وأحجام خطوط من 85% إلى 140%، وتباعد أسطر من 1.4 إلى 2.2 مع معاينة مباشرة وإعادة تعيين وتطبيق على كامل التطبيق."
+          ],
+          "platforms": {
+            "android": "واجهة بأربعة أقسام سفلية (الصلاة، القبلة، التسبيح، الإعدادات) وبطاقات خدمات في الشاشة الرئيسية. يضيف Android أذانًا ملء الشاشة فوق شاشة القفل، ومنبهات دقيقة يعيد جدولتها بعد إعادة التشغيل وتغيير المنطقة الزمنية، وخدمة أمامية للحفاظ على عمل المواقيت، وثلاثة ودجات للشاشة الرئيسية (مواقيت الصلاة، الصلاة القادمة، جدول اليوم)، وتنبيهات للأذكار والمناسبات والصيام، وبوصلة القبلة، وأزرار تحكم للتلاوة على شاشة القفل، ودليل أذونات عند أول تشغيل.",
+            "windows": "واجهة سطح مكتب بقائمة جانبية عربية من 12 قسمًا قابلة للطي، وشريط علوي وزر رجوع عام واختصارات Alt مع الأسهم، ونافذة متجاوبة. يقدم Windows محرك أذان مكتبيًا مستقلًا يعيد جدولة المواقيت بعد النوم أو تغيير الساعة، ولا يشغّل الأذان الفائت بأثر رجعي، مع إشعار Toast ومحركين صوتيين وبديل احتياطي وزر إيقاف عائم. يعمل في شريط النظام بحيث يُخفي الإغلاق النافذة، مع قائمة فتح/خروج وتشغيل تلقائي مصغّر عند بدء Windows ومنع تعدد النسخ. لا تتوفر بوصلة القبلة أو ودجات الشاشة الرئيسية على Windows، وتقتصر التنبيهات فيه على إشعار الأذان."
+          },
+          "onlineNote": "تحتاج إلى اتصال بالإنترنت: الإذاعات القرآنية المباشرة، وتنزيل التلاوات للاستماع دون اتصال، وتحميل أصوات الأذان من المكتبة السحابية. أما مواقيت الصلاة والمصحف والتفسير والحديث والفقه والأذكار والموسوعة وأسماء الله الحسنى والتقويم فتعمل دون اتصال."
+        },
+        "en": {
+          "name": "Zaad",
+          "description": "Zaad — your prayer times, Qur'an, and Islamic library in one app. A comprehensive Islamic app that brings together prayer times and adhan, the complete Mushaf with tafsir, hadith, fiqh, adhkar, and an Islamic encyclopedia, with an Arabic-only interface, available for Android and Windows.",
+          "dedication": "A continuing charity for the soul of the late Abdulal Hassan Abdulal, God willing (صدقة جارية لروح المرحوم عبدالعال حسن عبدالعال بإذن الله).",
+          "interfaceNote": "Zaad's app interface is in Arabic only; an English interface is not available.",
+          "highlights": [
+            "Prayer times: six daily prayer times with a live second-by-second countdown, automatic GPS or manual location, nine calculation methods (Egyptian, Turkey Diyanet, Karachi, Umm al-Qura, MWL, ISNA, Dubai, Kuwait, Qatar), Asr madhab, daylight saving time, and manual ±15-minute offsets per prayer or globally.",
+            "Adhan: a built-in adhan library with sounds from Makkah, Madinah, and well-known reciters, a cloud library with previews and downloads, and a unified or per-prayer muezzin with enable and disable controls.",
+            "Qur'an: the complete Madinah Mushaf in 604 pages available offline, with horizontal and continuous reading modes, auto-resume, indexes for 114 surahs and 30 juz, go-to-page, night reading mode, and smart search that ignores diacritics and normalizes hamza, alef, and ya.",
+            "Recitation and tafsir: six reciters (Abdul Basit, Al-Afasy, Al-Husary, Al-Muaiqly, Al-Minshawi, Al-Dosari) with ayah or surah repeat, auto-next surah, ayah highlighting, ±10-second controls, tap-to-open tafsir, and surah downloads for offline listening.",
+            "Audio library: a wide recitation library searchable by name, a reciter page with riwayah and surahs, single-surah or full-reciter downloads with cancel and resume, and live Qur'an radios with search, background playback, and automatic pause of recitation when a radio starts.",
+            "Hadith: nine complete hadith collections embedded for offline reading (Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah, Muwatta Malik, Musnad Ahmad, Sunan Darimi), instant number or text search that ignores diacritics and highlights results, hadith explanations, copy and share, bookmarks, and a hadith of the day.",
+            "Fiqh: 23 books with 1,221 questions and answers covering purification, prayer, funerals, zakat, fasting, Hajj and Umrah, family matters, transactions, inheritance, contemporary issues, and more, with question, answer, and tag search, evidence when available, bookmarks, copy, and share.",
+            "Adhkar and tasbih: 12 categories and 198 adhkar with per-dhikr counters, targets, and vibration, section progress, virtues and sources, copy, saved progress, automatic morning and evening reset at midnight, and an electronic wooden tasbih with a main counter, daily counter, vibration, click sound, and autosave.",
+            "Islamic encyclopedia: an interactive Seerah timeline with 46 stations across 3 phases, 27 ghazwat and 47 saraya (74 events), 59 companions, and 68 Islamic history events across 9 eras, with search, filters, summaries, lessons, and sources.",
+            "Names of Allah: 100 names with Arabic explanations plus English and Turkish translations, grid or list views, and an ornate detail page for each name.",
+            "Calendar and occasions: a dual Hijri and Gregorian calendar with Hijri adjustment, 30 built-in Islamic occasions with descriptions and fasting reminders for some, custom Hijri or Gregorian occasions that can be added and deleted, and home-screen countdowns for key occasions.",
+            "Qibla (Android only): a live compass with a rotating needle, glow, vibration, and a message within 2.5°, a calibration guide, and a fallback to the last stored location when location is unavailable.",
+            "Display settings: dark and light themes, font sizes from 85% to 140%, line spacing from 1.4 to 2.2, live preview, reset, and app-wide application."
+          ],
+          "platforms": {
+            "android": "Android uses four bottom tabs (Prayer, Qibla, Tasbih, Settings) with service cards on the home screen. It adds full-screen adhan over the lock screen, exact system alarms rescheduled after reboots and time-zone changes, a foreground guard, three home-screen widgets (prayer times, next prayer, daily schedule), adhkar, occasion, and fasting notifications, the Qibla compass, lock-screen media controls for recitation, and a first-run permissions guide.",
+            "windows": "Windows offers a 12-section collapsible Arabic sidebar, a top header, a global back button, Alt plus arrow shortcuts, and a responsive window. Its independent desktop adhan engine reschedules after sleep or clock changes and never plays missed adhan retroactively, with a Windows toast notification, dual audio engines, a fallback, and a floating stop button. It runs in the system tray with closing hiding the window, open and exit tray actions, auto-start minimized with Windows, and single-instance protection. Qibla and home-screen widgets are not available on Windows, and Windows notifications are limited to the adhan toast."
+          },
+          "onlineNote": "An internet connection is required for live Qur'an radios, downloading recitations for offline listening, and downloading adhan sounds from the cloud library. Prayer times, the Mushaf, tafsir, hadith, fiqh, adhkar, the Islamic encyclopedia, the names of Allah, and the calendar work offline."
+        }
+      },
+      "platforms": [
+        {
+          "platform": "android",
+          "version": "1.3.0",
+          "releaseDate": "2026-12-27",
+          "fileSize": "221.1 MB",
+          "sizeBytes": 231847500,
+          "fileName": "app-release.apk",
+          "downloadUrl": "",
+          "sha256": "b7c2d3b548da3bf7b07fcd2757d4cbaa1b4792aa7b62115fb3c24c4175c6e235"
+        },
+        {
+          "platform": "windows",
+          "version": "1.0.0",
+          "releaseDate": "2026-11-29",
+          "fileSize": "164.3 MB",
+          "sizeBytes": 172254280,
+          "fileName": "Zaad_Windows_Setup_v1.0.0.exe",
+          "downloadUrl": "",
+          "sha256": "ce3d1ddd3e736d63b6fe38a74e2a8dcb24141fc8ddb247a67e5188cdc0051598"
+        }
+      ]
+    },
     {
       "id": "deskflow",
       "name": "DeskFlow",
@@ -21,7 +105,8 @@
         "Reworked the settings screen and reduced idle memory usage by roughly 30%.",
         "Fixed a bug where pinned shortcuts could disappear after a restart."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     },
     {
       "id": "loop-notes",
@@ -39,7 +124,8 @@
         "Improved search speed on devices with large note collections.",
         "Fixed an edge case where long notes could be truncated after editing."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     },
     {
       "id": "filenest",
@@ -57,7 +143,8 @@
         "Added a dry-run report that can be exported as a plain text file.",
         "Improved detection of duplicate files across nested folders."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     },
     {
       "id": "invoice-craft",
@@ -75,7 +162,8 @@
         "PDF exports now include clickable payment links and a custom footer.",
         "Fixed rounding differences on invoices with mixed tax rates."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     },
     {
       "id": "hisab",
@@ -93,7 +181,8 @@
         "Enabled CSV export for backing up your transaction history.",
         "Improved right-to-left layout across all screens."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     },
     {
       "id": "clipdock",
@@ -111,7 +200,8 @@
         "Introduced an option to ignore clipboard entries from password managers.",
         "Fixed a crash when copying very large images."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     },
     {
       "id": "snapvault",
@@ -129,7 +219,8 @@
         "Backup jobs can run quietly in the system tray.",
         "Fixed an issue with long file paths on deeply nested folders."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     },
     {
       "id": "ayah-tracker",
@@ -147,7 +238,8 @@
         "Reminders can now be scheduled relative to Fajr and Maghrib.",
         "Polished the Arabic interface and fixed a date rollover bug."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     },
     {
       "id": "loglens",
@@ -165,7 +257,8 @@
         "Introduced a high-contrast color scheme for bright environments.",
         "Fixed timestamp parsing for logs written in ISO-8601 format."
       ],
-      "demo": true
+      "demo": true,
+      "hidden": true
     }
   ]
 }

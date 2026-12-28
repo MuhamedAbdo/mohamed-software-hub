@@ -1,15 +1,22 @@
 import { t } from './i18n.js';
-import { appUrl, escapeHtml, formatDate } from './store.js';
+import {
+  appPlatforms,
+  appUrl,
+  escapeHtml,
+  formatDate,
+  getAppContent,
+  isMultiPlatformApp,
+} from './store.js';
 
-const svg = (paths) =>
-  `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+const svg = (paths, extraClass = '') =>
+  `<svg class="icon${extraClass ? ` ${extraClass}` : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 
 export const ICONS = {
   download: svg('<path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>'),
   search: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>'),
   close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
-  arrowRight: svg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'),
-  arrowLeft: svg('<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>'),
+  arrowRight: svg('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>', 'icon-arrow'),
+  arrowLeft: svg('<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>', 'icon-arrow'),
   arrowDown: svg('<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>'),
   check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   refresh: svg('<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/>'),
@@ -28,13 +35,18 @@ export function platformBadge(platform) {
   return `<span class="platform-badge platform-${escapeHtml(platform)}">${platformIcon(platform)}<span>${escapeHtml(t(`platform.${platform}`))}</span></span>`;
 }
 
+export function platformBadges(app) {
+  return appPlatforms(app).map(platformBadge).join('');
+}
+
 export function sampleBadge() {
   return `<span class="sample-badge"><span class="sample-badge-dot" aria-hidden="true"></span>${escapeHtml(t('card.sample'))}</span>`;
 }
 
 let toastTimer = null;
+let toastState = null;
 
-export function showToast(message, { duration = 5000 } = {}) {
+export function showToast(message, { duration = 5000, key = null, vars = {} } = {}) {
   let region = document.getElementById('toast-region');
   if (!region) {
     region = document.createElement('div');
@@ -48,11 +60,32 @@ export function showToast(message, { duration = 5000 } = {}) {
   region.textContent = message;
   void region.offsetWidth;
   region.classList.add('is-visible');
+  toastState = key ? { key, vars } : null;
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => region.classList.remove('is-visible'), duration);
+  toastTimer = window.setTimeout(() => {
+    region.classList.remove('is-visible');
+    toastState = null;
+  }, duration);
 }
 
-export function downloadControl(app, { label, ariaLabel, className = 'btn btn-primary btn-download' } = {}) {
+window.addEventListener('localechange', () => {
+  if (!toastState) return;
+  const region = document.getElementById('toast-region');
+  if (!region || !region.classList.contains('is-visible')) return;
+  region.textContent = t(toastState.key, toastState.vars);
+});
+
+export function downloadControl(
+  app,
+  { label, ariaLabel, className = 'btn btn-primary btn-download', unavailableTitle } = {},
+) {
+  if (app.comingSoon) {
+    const title = escapeHtml(
+      unavailableTitle ?? t('card.comingSoonTitle', { name: app.name ?? '' }),
+    );
+    return `<button type="button" class="${className} btn-coming-soon" disabled aria-disabled="true" aria-label="${title}" title="${title}">${ICONS.download}<span>${escapeHtml(t('card.comingSoon'))}</span></button>`;
+  }
+
   const text = escapeHtml(label ?? t('card.download'));
   const aria = escapeHtml(
     ariaLabel ?? t('card.downloadAria', { name: app.name, version: app.version, platform: t(`platform.${app.platform}`) }),
@@ -63,7 +96,7 @@ export function downloadControl(app, { label, ariaLabel, className = 'btn btn-pr
   }
 
   if (!app.downloadable) {
-    return `<button type="button" class="${className}" disabled title="${escapeHtml(t('card.unavailableTitle'))}">${ICONS.download}<span>${escapeHtml(t('card.unavailable'))}</span></button>`;
+    return `<button type="button" class="${className}" disabled title="${escapeHtml(unavailableTitle ?? t('card.unavailableTitle'))}">${ICONS.download}<span>${escapeHtml(t('card.unavailable'))}</span></button>`;
   }
 
   return `<a class="${className}" href="${escapeHtml(app.downloadUrl)}" download aria-label="${aria}">${ICONS.download}<span>${text}</span></a>`;
@@ -74,31 +107,80 @@ export function initDownloadFeedback() {
     const demoButton = event.target.closest('[data-download-demo]');
     if (!demoButton) return;
     event.preventDefault();
-    showToast(t('toast.demoDownload'));
+    showToast(t('toast.demoDownload'), { key: 'toast.demoDownload' });
   });
 }
 
+function cardVersionMarkup(app) {
+  if (!isMultiPlatformApp(app)) {
+    return `<dd class="mono"><bdi dir="ltr">v${escapeHtml(app.version)}</bdi></dd>`;
+  }
+  const lines = app.platforms
+    .map(
+      (variant) =>
+        `<span class="version-line"><span>${escapeHtml(t(`platform.${variant.platform}`))}</span> <bdi dir="ltr">v${escapeHtml(variant.version)}</bdi></span>`,
+    )
+    .join('<span class="version-sep" aria-hidden="true">·</span>');
+  return `<dd class="mono multi-versions">${lines}</dd>`;
+}
+
+function cardDownloadControl(app, name) {
+  if (app.comingSoon) {
+    return downloadControl(
+      { ...app, name },
+      { unavailableTitle: t('card.comingSoonTitle', { name }) },
+    );
+  }
+
+  if (!isMultiPlatformApp(app)) return downloadControl(app);
+  if (app.demo) return downloadControl(app);
+
+  const downloadable = app.platforms.filter((variant) => variant.downloadable);
+  if (!downloadable.length) {
+    return downloadControl(
+      { ...app, demo: false, downloadable: false },
+      { unavailableTitle: t('card.unavailablePendingTitle') },
+    );
+  }
+  if (downloadable.length === 1) {
+    const variant = downloadable[0];
+    return downloadControl(variant, {
+      ariaLabel: t('card.downloadAria', {
+        name,
+        version: variant.version,
+        platform: t(`platform.${variant.platform}`),
+      }),
+    });
+  }
+  return `<a class="btn btn-primary btn-download" href="${escapeHtml(`${appUrl(app)}#downloads`)}" aria-label="${escapeHtml(t('card.choosePlatformAria', { name }))}">${ICONS.download}<span>${escapeHtml(t('card.choosePlatform'))}</span></a>`;
+}
+
 export function appCard(app) {
+  const content = getAppContent(app);
+  const multi = isMultiPlatformApp(app);
+  const platforms = appPlatforms(app);
   const url = appUrl(app);
   const dateLabel = formatDate(app.releaseDate);
-  const detailsAria = escapeHtml(t('card.detailsAria', { name: app.name }));
+  const detailsAria = escapeHtml(t('card.detailsAria', { name: content.name }));
 
-  return `<article class="app-card" data-platform="${escapeHtml(app.platform)}">
+  return `<article class="app-card${multi ? ' is-multi' : ''}" data-platform="${escapeHtml(platforms.join(' '))}">
     <div class="app-card-top">
       <img class="app-icon" src="${escapeHtml(app.icon)}" alt="" width="56" height="56" loading="lazy" decoding="async">
       <div class="app-badges">
-        ${platformBadge(app.platform)}
+        ${platformBadges(app)}
+        ${app.comingSoon ? `<span class="coming-soon-badge">${escapeHtml(t('card.comingSoon'))}</span>` : ''}
         ${app.demo ? sampleBadge() : ''}
       </div>
     </div>
     <div class="app-card-body">
-      <h3 class="app-name"><a class="app-title-link" href="${escapeHtml(url)}" aria-label="${detailsAria}">${escapeHtml(app.name)}</a></h3>
-      <p class="app-desc">${escapeHtml(app.description)}</p>
+      <h3 class="app-name"><a class="app-title-link" href="${escapeHtml(url)}" dir="auto" aria-label="${detailsAria}">${escapeHtml(content.name)}</a></h3>
+      <p class="app-desc" dir="auto">${escapeHtml(content.description)}</p>
+      ${app.comingSoon ? `<p class="coming-soon-note" dir="auto">${escapeHtml(t('card.comingSoonNote', { name: content.name }))}</p>` : ''}
     </div>
     <dl class="app-meta">
-      <div class="app-meta-item">
+      <div class="app-meta-item app-meta-versions">
         <dt>${escapeHtml(t('card.version'))}</dt>
-        <dd class="mono">v${escapeHtml(app.version)}</dd>
+        ${cardVersionMarkup(app)}
       </div>
       <div class="app-meta-item">
         <dt>${escapeHtml(t('card.updated'))}</dt>
@@ -106,11 +188,11 @@ export function appCard(app) {
       </div>
       <div class="app-meta-item">
         <dt>${escapeHtml(t('card.size'))}</dt>
-        <dd>${escapeHtml(app.fileSize)}</dd>
+        <dd><bdi dir="ltr">${escapeHtml(app.fileSize)}</bdi></dd>
       </div>
     </dl>
     <div class="app-card-actions">
-      ${downloadControl(app)}
+      ${cardDownloadControl(app, content.name)}
       <a class="btn btn-quiet" href="${escapeHtml(url)}" aria-label="${detailsAria}">
         <span>${escapeHtml(t('card.details'))}</span>${ICONS.arrowRight}
       </a>
