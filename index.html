@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.homeTitle">Mohamed Software Hub — Apps &amp; tools, one download away</title>
-  <meta name="description" content="Download Mohamed's Android apps, Windows programs, and Linux builds directly from GitHub Releases. No account required." data-i18n-attr="content:meta.homeDescription">
+  <title data-i18n="meta.homeTitle">Mohamed Software Hub — تطبيقات وأدوات من محمد في مكان واحد</title>
+  <meta name="description" content="تعرّف على تطبيقات أندرويد وبرامج ويندوز وإصدارات لينكس من محمد، مع تفاصيل الإصدارات وملاحظات التحديث وحالة الإتاحة. بدون حساب." data-i18n-attr="content:meta.homeDescription">
   <meta name="theme-color" content="#080b11">
   <meta name="color-scheme" content="dark">
-  <meta property="og:title" content="Mohamed Software Hub">
-  <meta property="og:description" content="Apps and tools by Mohamed, delivered directly from GitHub Releases.">
+  <meta property="og:title" content="Mohamed Software Hub" data-i18n-attr="content:meta.ogTitle">
+  <meta property="og:description" content="تطبيقات وأدوات من محمد في مكان واحد." data-i18n-attr="content:meta.ogDescription">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/icons/brand.svg">
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/locale-boot.js"></script>
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/home.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">تخطَّ إلى المحتوى الرئيسي</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Mohamed Software Hub — home" data-i18n-attr="aria-label:nav.homeAria">
+      <a class="brand" href="index.html" aria-label="Mohamed Software Hub — الصفحة الرئيسية" data-i18n-attr="aria-label:nav.homeAria">
         <img class="brand-mark" src="assets/icons/brand.svg" alt="" width="38" height="38">
         <span class="brand-text">
           <span class="brand-name">Mohamed</span>
@@ -29,13 +30,18 @@
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
-        <a href="#apps" data-i18n="nav.apps">Apps</a>
-        <a href="#how" data-i18n="nav.how">How it works</a>
+      <nav class="site-nav" aria-label="التنقل الرئيسي" data-i18n-attr="aria-label:nav.primary">
+        <a href="#apps" data-i18n="nav.apps">التطبيقات</a>
+        <a href="#how" data-i18n="nav.how">كيف يعمل</a>
       </nav>
 
+      <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-attr="aria-label:a11y.language">
+        <button type="button" class="lang-btn" data-set-locale="ar" lang="ar" aria-pressed="true">العربية</button>
+        <button type="button" class="lang-btn" data-set-locale="en" lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+      </div>
+
       <a class="btn btn-ghost btn-small header-cta" href="#apps">
-        <span data-i18n="nav.browse">Browse apps</span>
+        <span data-i18n="nav.browse">تصفّح التطبيقات</span>
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
       </a>
     </div>
@@ -45,49 +51,49 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Independent software hub</span></p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">منصة برمجية مستقلة</span></p>
           <h1 id="hero-title">
-            <span data-i18n="hero.titleLine1">Apps &amp; tools,</span>
-            <span class="accent" data-i18n="hero.titleAccent">one download away.</span>
+            <span data-i18n="hero.titleLine1">تطبيقات وأدوات،</span>
+            <span class="accent" data-i18n="hero.titleAccent">في مكان واحد.</span>
           </h1>
-          <p class="hero-lead" data-i18n="hero.lead">Android apps, Windows programs, and Linux builds by Mohamed — with clear release notes and direct downloads from GitHub Releases. No accounts. No redirects. No waiting.</p>
+          <p class="hero-lead" data-i18n="hero.lead">تطبيقات أندرويد وبرامج ويندوز وإصدارات لينكس من محمد — مع تفاصيل الإصدارات وملاحظات التحديث، وروابط تنزيل مباشرة من GitHub Releases عند إتاحتها. بلا حسابات، بلا تحويلات، وبلا انتظار.</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary btn-large" href="#apps">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
-              <span data-i18n="hero.browse">Browse the catalog</span>
+              <span data-i18n="hero.browse">تصفّح الكتالوج</span>
             </a>
             <a class="btn btn-ghost btn-large" href="#how">
-              <span data-i18n="hero.how">How downloads work</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              <span data-i18n="hero.how">كيف يعمل الموقع</span>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </a>
           </div>
 
-          <dl class="hero-stats" aria-label="Catalog at a glance" data-i18n-attr="aria-label:hero.statsLabel">
+          <dl class="hero-stats" aria-label="نظرة سريعة على الكتالوج" data-i18n-attr="aria-label:hero.statsLabel">
             <div class="stat">
-              <dt data-i18n="hero.statApps">Apps &amp; tools</dt>
+              <dt data-i18n="hero.statApps">تطبيقات وأدوات</dt>
               <dd id="stat-apps">—</dd>
             </div>
             <div class="stat">
-              <dt data-i18n="hero.statPlatforms">Platforms</dt>
+              <dt data-i18n="hero.statPlatforms">المنصات</dt>
               <dd id="stat-platforms">—</dd>
             </div>
             <div class="stat">
-              <dt data-i18n="hero.statAccounts">Accounts needed</dt>
+              <dt data-i18n="hero.statAccounts">حسابات مطلوبة</dt>
               <dd id="stat-accounts">0</dd>
             </div>
           </dl>
         </div>
 
-        <aside class="hero-visual" aria-label="Latest release" data-i18n-attr="aria-label:hero.latestRegion">
+        <aside class="hero-visual" aria-label="أحدث إصدار" data-i18n-attr="aria-label:hero.latestRegion">
           <div class="console">
             <div class="console-bar">
               <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="console-title" data-i18n="hero.consoleTitle">hub · latest-release</span>
-              <span class="console-tag" data-i18n="hero.consoleTag">live feed</span>
+              <span class="console-title" dir="ltr" data-i18n="hero.consoleTitle">hub · latest-release</span>
+              <span class="console-tag" data-i18n="hero.consoleTag">بث مباشر</span>
             </div>
             <div class="console-body" id="latest-release-body">
-              <div class="console-prompt"><span class="prompt-symbol" aria-hidden="true">$</span><span data-i18n="hero.consoleCommand">hub latest</span></div>
+              <div class="console-prompt" dir="ltr"><span class="prompt-symbol" aria-hidden="true">$</span><span data-i18n="hero.consoleCommand">hub latest</span></div>
               <div class="latest-skeleton" aria-hidden="true">
                 <div class="skeleton skeleton-icon"></div>
                 <div class="skeleton-lines">
@@ -105,8 +111,8 @@
 
     <div class="container">
       <div class="demo-notice" id="demo-notice" role="note" hidden>
-        <span class="demo-notice-tag" data-i18n="card.sample">Sample</span>
-        <p data-i18n="notice.demo">Demo catalog — every listing below is sample data. Replace the placeholder download links in data/apps.json with your real GitHub Releases assets.</p>
+        <span class="demo-notice-tag" data-i18n="card.sample">عيّنة</span>
+        <p data-i18n="notice.demo">كتالوج تجريبي — العناصر المعلَّمة بـ«عيّنة» بيانات توضيحية، وتُعرض بيانات التطبيقات الحقيقية كما هي. استبدل روابط التنزيل المؤقتة في data/apps.json بملفات GitHub Releases الحقيقية.</p>
       </div>
     </div>
 
@@ -114,47 +120,48 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-main">
-            <p class="eyebrow" data-i18n="catalog.eyebrow">The catalog</p>
-            <h2 id="catalog-title" data-i18n="catalog.title">Find your next install.</h2>
+            <p class="eyebrow" data-i18n="catalog.eyebrow">الكتالوج</p>
+            <h2 id="catalog-title" data-i18n="catalog.title">اعثر على تطبيقك التالي.</h2>
           </div>
-          <p class="section-lead" data-i18n="catalog.lead">Search by name, filter by platform, and open any listing for release notes and download details.</p>
+          <p class="section-lead" data-i18n="catalog.lead">ابحث بالاسم، وصفِّ حسب المنصة، وافتح أي عنصر لملاحظات الإصدار وتفاصيل الإتاحة.</p>
         </div>
 
         <div class="catalog-toolbar">
           <div class="search-field" id="search-field">
-            <label class="sr-only" for="app-search" data-i18n="catalog.searchLabel">Search apps</label>
+            <label class="sr-only" for="app-search" data-i18n="catalog.searchLabel">ابحث في التطبيقات</label>
             <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-            <input id="app-search" type="search" placeholder="Search apps by name or description…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="search-hint" data-i18n-attr="placeholder:catalog.searchPlaceholder">
-            <kbd class="search-kbd" id="search-hint" aria-hidden="true">/</kbd>
-            <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" data-i18n-attr="aria-label:catalog.clearSearch" hidden>
+            <input id="app-search" type="search" placeholder="ابحث بالاسم أو الوصف…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="search-hint" data-i18n-attr="placeholder:catalog.searchPlaceholder">
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <span class="sr-only" id="search-hint" data-i18n="catalog.searchHint">اضغط / للبحث</span>
+            <button type="button" class="search-clear" id="search-clear" aria-label="مسح البحث" data-i18n-attr="aria-label:catalog.clearSearch" hidden>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
           </div>
 
-          <div class="platform-filter" id="platform-filter" role="group" aria-label="Filter by platform" data-i18n-attr="aria-label:catalog.filterLabel">
+          <div class="platform-filter" id="platform-filter" role="group" aria-label="التصفية حسب المنصة" data-i18n-attr="aria-label:catalog.filterLabel">
             <button type="button" class="filter-btn is-active" data-platform="all" aria-pressed="true">
-              <span data-i18n="catalog.all">All platforms</span>
+              <span data-i18n="catalog.all">الكل</span>
               <span class="filter-count" data-count="all">—</span>
             </button>
             <button type="button" class="filter-btn" data-platform="android" aria-pressed="false">
               <img class="platform-icon" src="assets/icons/platform-android.svg" alt="" width="18" height="18" aria-hidden="true">
-              <span data-i18n="platform.android">Android</span>
+              <span data-i18n="platform.android">أندرويد</span>
               <span class="filter-count" data-count="android">—</span>
             </button>
             <button type="button" class="filter-btn" data-platform="windows" aria-pressed="false">
               <img class="platform-icon" src="assets/icons/platform-windows.svg" alt="" width="18" height="18" aria-hidden="true">
-              <span data-i18n="platform.windows">Windows</span>
+              <span data-i18n="platform.windows">ويندوز</span>
               <span class="filter-count" data-count="windows">—</span>
             </button>
             <button type="button" class="filter-btn" data-platform="linux" aria-pressed="false">
               <img class="platform-icon" src="assets/icons/platform-linux.svg" alt="" width="18" height="18" aria-hidden="true">
-              <span data-i18n="platform.linux">Linux</span>
+              <span data-i18n="platform.linux">لينكس</span>
               <span class="filter-count" data-count="linux">—</span>
             </button>
           </div>
         </div>
 
-        <p class="result-count" id="result-count" role="status" aria-live="polite" data-i18n="catalog.loading">Loading the catalog…</p>
+        <p class="result-count" id="result-count" role="status" aria-live="polite" data-i18n-loading="catalog.loading">جارٍ تحميل الكتالوج…</p>
 
         <div id="catalog-region" aria-live="polite" aria-busy="true">
           <div class="app-grid" aria-hidden="true">
@@ -173,9 +180,9 @@
       <div class="container">
         <div class="how-panel">
           <div class="how-intro">
-            <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
-            <h2 id="how-title" data-i18n="how.title">From listing to install in three steps.</h2>
-            <p class="how-lead" data-i18n="how.lead">No checkout, no account, and no file locker in between.</p>
+            <p class="eyebrow" data-i18n="how.eyebrow">كيف يعمل</p>
+            <h2 id="how-title" data-i18n="how.title">من الاكتشاف إلى التثبيت في ثلاث خطوات.</h2>
+            <p class="how-lead" data-i18n="how.lead">بلا شراء، بلا حساب، وبلا وسيط بينك وبين الملف.</p>
           </div>
 
           <ol class="how-steps">
@@ -186,8 +193,8 @@
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>
                 </span>
               </div>
-              <h3 data-i18n="how.step1Title">Pick your app</h3>
-              <p data-i18n="how.step1Body">Filter by Android, Windows, or Linux, then check the version, file size, and release notes.</p>
+              <h3 data-i18n="how.step1Title">اختر تطبيقك</h3>
+              <p data-i18n="how.step1Body">صفِّ حسب أندرويد أو ويندوز أو لينكس، ثم راجع الإصدار وحجم الملف وملاحظات الإصدار.</p>
             </li>
             <li class="how-step">
               <div class="step-top">
@@ -196,8 +203,8 @@
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                 </span>
               </div>
-              <h3 data-i18n="how.step2Title">Press Download</h3>
-              <p data-i18n="how.step2Body">Every button points straight to the release file on GitHub Releases — never to a landing page.</p>
+              <h3 data-i18n="how.step2Title">نزّل عند الإتاحة</h3>
+              <p data-i18n="how.step2Body">عند إتاحة التطبيق، يشير زر التنزيل مباشرةً إلى ملف الإصدار على GitHub Releases — وليس إلى صفحة وسيطة.</p>
             </li>
             <li class="how-step">
               <div class="step-top">
@@ -206,8 +213,8 @@
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>
                 </span>
               </div>
-              <h3 data-i18n="how.step3Title">Install and go</h3>
-              <p data-i18n="how.step3Body">Your browser saves the file directly. APK, EXE, MSI, ZIP, AppImage, DEB, and RPM are all supported.</p>
+              <h3 data-i18n="how.step3Title">ثبّت وانطلق</h3>
+              <p data-i18n="how.step3Body">عند إتاحة الملف، يحفظه متصفحك مباشرةً. صيغ APK وEXE وMSI وZIP وAppImage وDEB وRPM مدعومة جميعها.</p>
             </li>
           </ol>
         </div>
@@ -218,29 +225,29 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="Mohamed Software Hub — home" data-i18n-attr="aria-label:nav.homeAria">
+        <a class="brand" href="index.html" aria-label="Mohamed Software Hub — الصفحة الرئيسية" data-i18n-attr="aria-label:nav.homeAria">
           <img class="brand-mark" src="assets/icons/brand.svg" alt="" width="38" height="38">
           <span class="brand-text">
             <span class="brand-name">Mohamed</span>
             <span class="brand-sub">Software Hub</span>
           </span>
         </a>
-        <p class="footer-tagline" data-i18n="footer.tagline">Apps and tools by Mohamed. Built with care and delivered directly from GitHub Releases.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">تطبيقات وأدوات من محمد، مصنوعة بعناية وتُتاح عبر GitHub Releases عند إطلاقها.</p>
       </div>
 
       <div class="footer-side">
-        <nav class="footer-nav" aria-label="Footer" data-i18n-attr="aria-label:nav.footerLabel">
-          <a href="#apps" data-i18n="nav.apps">Apps</a>
-          <a href="#how" data-i18n="nav.how">How it works</a>
-          <a href="index.html" data-i18n="nav.browse">Browse apps</a>
+        <nav class="footer-nav" aria-label="روابط التذييل" data-i18n-attr="aria-label:nav.footerLabel">
+          <a href="#apps" data-i18n="nav.apps">التطبيقات</a>
+          <a href="#how" data-i18n="nav.how">كيف يعمل</a>
+          <a href="index.html" data-i18n="nav.browse">تصفّح التطبيقات</a>
         </nav>
-        <p class="footer-note" data-i18n="footer.note">No accounts. No redirects. Just software.</p>
+        <p class="footer-note" data-i18n="footer.note">بلا حسابات، بلا تحويلات، برامج فقط.</p>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p data-i18n="footer.rights">© 2026 Mohamed Software Hub. All rights reserved.</p>
-      <p class="footer-demo" id="footer-demo" data-i18n="footer.demoNote" hidden>Demo catalog — all listings and download links are sample data.</p>
+      <p data-i18n="footer.rights">© 2026 Mohamed Software Hub. جميع الحقوق محفوظة.</p>
+      <p class="footer-demo" id="footer-demo" data-i18n="footer.demoNote" hidden>كتالوج تجريبي — العناصر المعلَّمة بـ«عيّنة» وروابط تنزيلها بيانات توضيحية.</p>
     </div>
   </footer>
 

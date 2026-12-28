@@ -1,6 +1,17 @@
-import { applyTranslations, t } from './i18n.js';
-import { appUrl, escapeHtml, filterApps, formatDate, getPlatformCounts, loadCatalog } from './store.js';
-import { ICONS, appCard, initDownloadFeedback, platformBadge } from './ui.js';
+import { initI18n, t } from './i18n.js';
+import {
+  appPlatforms,
+  appUrl,
+  catalogErrorMessage,
+  escapeHtml,
+  filterApps,
+  formatDate,
+  getAppContent,
+  getPlatformCounts,
+  isMultiPlatformApp,
+  loadCatalog,
+} from './store.js';
+import { ICONS, appCard, initDownloadFeedback, platformBadges } from './ui.js';
 
 const state = {
   apps: [],
@@ -8,6 +19,7 @@ const state = {
   platform: 'all',
   query: '',
   status: 'loading',
+  error: null,
 };
 
 const els = {
@@ -27,7 +39,7 @@ const els = {
 };
 
 function promptMarkup() {
-  return `<div class="console-prompt"><span class="prompt-symbol" aria-hidden="true">$</span><span>${escapeHtml(t('hero.consoleCommand'))}</span><span class="prompt-caret" aria-hidden="true"></span></div>`;
+  return `<div class="console-prompt" dir="ltr"><span class="prompt-symbol" aria-hidden="true">$</span><span>${escapeHtml(t('hero.consoleCommand'))}</span><span class="prompt-caret" aria-hidden="true"></span></div>`;
 }
 
 function skeletonGrid(count = 6) {
@@ -55,28 +67,39 @@ function renderLatestMessage(title) {
 }
 
 function renderLatest(app) {
+  const content = getAppContent(app);
+  const multi = isMultiPlatformApp(app);
   const url = appUrl(app);
   const dateLabel = formatDate(app.releaseDate);
+  const versionChips = multi
+    ? app.platforms
+        .map(
+          (variant) =>
+            `<span class="meta-chip mono"><span>${escapeHtml(t(`platform.${variant.platform}`))}</span> <bdi dir="ltr">v${escapeHtml(variant.version)}</bdi></span>`,
+        )
+        .join('')
+    : `<span class="meta-chip mono"><bdi dir="ltr">v${escapeHtml(app.version)}</bdi></span>`;
+  const sourceLabel = multi ? t('hero.consoleMetaMulti') : t('hero.consoleMeta');
   els.latest.innerHTML = `${promptMarkup()}
-    <a class="latest-card" href="${escapeHtml(url)}" aria-label="${escapeHtml(t('card.detailsAria', { name: app.name }))}">
+    <a class="latest-card" href="${escapeHtml(url)}" aria-label="${escapeHtml(t('card.detailsAria', { name: content.name }))}">
       <div class="latest-card-top">
         <div class="latest-heading">
           <img class="latest-icon" src="${escapeHtml(app.icon)}" alt="" width="56" height="56">
           <div>
             <p class="latest-label"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(t('hero.latestBadge'))}${app.demo ? ` · ${escapeHtml(t('card.sample'))}` : ''}</p>
-            <h2 class="latest-name">${escapeHtml(app.name)}</h2>
+            <h2 class="latest-name" dir="auto">${escapeHtml(content.name)}</h2>
           </div>
         </div>
-        ${platformBadge(app.platform)}
+        <div class="latest-badges">${platformBadges(app)}</div>
       </div>
-      <p class="latest-desc">${escapeHtml(app.description)}</p>
+      <p class="latest-desc" dir="auto">${escapeHtml(content.description)}</p>
       <div class="latest-meta">
-        <span class="meta-chip mono">v${escapeHtml(app.version)}</span>
+        ${versionChips}
         <span class="meta-chip"><time datetime="${escapeHtml(app.releaseDate)}">${escapeHtml(dateLabel)}</time></span>
-        <span class="meta-chip">${escapeHtml(app.formatLabel)} · ${escapeHtml(app.fileSize)}</span>
+        <span class="meta-chip"><bdi dir="ltr">${escapeHtml(app.formatLabel)} · ${escapeHtml(app.fileSize)}</bdi></span>
       </div>
       <div class="latest-footer">
-        <span class="latest-source">${ICONS.cloudDownload}<span>${escapeHtml(t('hero.consoleMeta'))}</span></span>
+        <span class="latest-source">${ICONS.cloudDownload}<span>${escapeHtml(sourceLabel)}</span></span>
         <span class="latest-cta"><span>${escapeHtml(t('hero.viewRelease'))}</span>${ICONS.arrowRight}</span>
       </div>
     </a>`;
@@ -104,7 +127,7 @@ function renderCatalogError(error) {
     title: t('catalog.errorTitle'),
     body: t('catalog.errorBody'),
     action: `<button type="button" class="btn btn-primary" data-action="retry-load">${ICONS.refresh}<span>${escapeHtml(t('catalog.retry'))}</span></button>`,
-    detail: error?.message ?? '',
+    detail: catalogErrorMessage(error),
     isError: true,
   });
   els.region.setAttribute('aria-busy', 'false');
@@ -169,11 +192,14 @@ async function load() {
     state.apps = catalog.apps;
     state.meta = catalog.meta;
     state.status = 'ready';
+    state.error = null;
 
     els.demoNotice.hidden = !catalog.meta.demo;
     els.footerDemo.hidden = !catalog.meta.demo;
     els.statApps.textContent = String(catalog.apps.length);
-    els.statPlatforms.textContent = String(new Set(catalog.apps.map((app) => app.platform)).size);
+    els.statPlatforms.textContent = String(
+      new Set(catalog.apps.flatMap((app) => appPlatforms(app))).size,
+    );
 
     if (catalog.apps.length) {
       renderLatest(catalog.apps[0]);
@@ -183,9 +209,28 @@ async function load() {
     renderCatalog();
   } catch (error) {
     console.error('[Mohamed Software Hub] Failed to load catalog:', error);
+    state.error = error;
     renderLatestMessage(t('catalog.errorTitle'));
     renderCatalogError(error);
   }
+}
+
+function handleLocaleChange() {
+  if (state.status === 'ready') {
+    if (state.apps.length) {
+      renderLatest(state.apps[0]);
+    } else {
+      renderLatestMessage(t('catalog.noAppsTitle'));
+    }
+    renderCatalog();
+    return;
+  }
+  if (state.status === 'error') {
+    renderLatestMessage(t('catalog.errorTitle'));
+    renderCatalogError(state.error);
+    return;
+  }
+  setLoadingState();
 }
 
 function updateSearchUi() {
@@ -263,7 +308,8 @@ function bindEvents() {
   });
 }
 
-applyTranslations();
+initI18n();
 initDownloadFeedback();
 bindEvents();
+window.addEventListener('localechange', handleLocaleChange);
 load();

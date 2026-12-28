@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.homeTitle">Release details — Mohamed Software Hub</title>
-  <meta name="description" content="Release details, changelog, and direct download link for an app on Mohamed Software Hub." data-i18n-attr="content:meta.homeDescription">
+  <title data-i18n="meta.detailsTitle">تفاصيل الإصدار — Mohamed Software Hub</title>
+  <meta name="description" content="تفاصيل الإصدار وسجل التغييرات وحالة الإتاحة لتطبيق على Mohamed Software Hub." data-i18n-attr="content:meta.detailsDescription">
   <meta name="theme-color" content="#080b11">
   <meta name="color-scheme" content="dark">
-  <meta property="og:title" content="Mohamed Software Hub">
-  <meta property="og:description" content="Apps and tools by Mohamed, delivered directly from GitHub Releases.">
+  <meta property="og:title" content="Mohamed Software Hub" data-i18n-attr="content:meta.ogTitle">
+  <meta property="og:description" content="تفاصيل الإصدار وسجل التغييرات وحالة الإتاحة لتطبيق على Mohamed Software Hub." data-i18n-attr="content:meta.detailsDescription">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/icons/brand.svg">
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/locale-boot.js"></script>
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/details.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">تخطَّ إلى المحتوى الرئيسي</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Mohamed Software Hub — home" data-i18n-attr="aria-label:nav.homeAria">
+      <a class="brand" href="index.html" aria-label="Mohamed Software Hub — الصفحة الرئيسية" data-i18n-attr="aria-label:nav.homeAria">
         <img class="brand-mark" src="assets/icons/brand.svg" alt="" width="38" height="38">
         <span class="brand-text">
           <span class="brand-name">Mohamed</span>
@@ -29,24 +30,29 @@
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
-        <a href="index.html#apps" data-i18n="nav.apps">Apps</a>
-        <a href="index.html#how" data-i18n="nav.how">How it works</a>
+      <nav class="site-nav" aria-label="التنقل الرئيسي" data-i18n-attr="aria-label:nav.primary">
+        <a href="index.html#apps" data-i18n="nav.apps">التطبيقات</a>
+        <a href="index.html#how" data-i18n="nav.how">كيف يعمل</a>
       </nav>
 
+      <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-attr="aria-label:a11y.language">
+        <button type="button" class="lang-btn" data-set-locale="ar" lang="ar" aria-pressed="true">العربية</button>
+        <button type="button" class="lang-btn" data-set-locale="en" lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+      </div>
+
       <a class="btn btn-ghost btn-small header-cta" href="index.html#apps">
-        <span data-i18n="nav.browse">Browse apps</span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        <span data-i18n="nav.browse">تصفّح التطبيقات</span>
+        <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </a>
     </div>
   </header>
 
   <main id="main" class="detail-page">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:details.breadcrumbLabel">
+      <nav class="breadcrumb" aria-label="مسار التنقل" data-i18n-attr="aria-label:details.breadcrumbLabel">
         <a class="back-link" href="index.html#apps">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
-          <span data-i18n="details.back">Back to all apps</span>
+          <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          <span data-i18n="details.back">العودة إلى جميع التطبيقات</span>
         </a>
       </nav>
 
@@ -60,7 +66,7 @@
           </div>
           <div class="skeleton skeleton-download"></div>
         </div>
-        <p class="sr-only" data-i18n="details.loading">Loading release…</p>
+        <p class="sr-only" data-i18n="details.loading">جارٍ تحميل الإصدار…</p>
       </div>
     </div>
   </main>
@@ -68,29 +74,29 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="Mohamed Software Hub — home" data-i18n-attr="aria-label:nav.homeAria">
+        <a class="brand" href="index.html" aria-label="Mohamed Software Hub — الصفحة الرئيسية" data-i18n-attr="aria-label:nav.homeAria">
           <img class="brand-mark" src="assets/icons/brand.svg" alt="" width="38" height="38">
           <span class="brand-text">
             <span class="brand-name">Mohamed</span>
             <span class="brand-sub">Software Hub</span>
           </span>
         </a>
-        <p class="footer-tagline" data-i18n="footer.tagline">Apps and tools by Mohamed. Built with care and delivered directly from GitHub Releases.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">تطبيقات وأدوات من محمد، مصنوعة بعناية وتُتاح عبر GitHub Releases عند إطلاقها.</p>
       </div>
 
       <div class="footer-side">
-        <nav class="footer-nav" aria-label="Footer" data-i18n-attr="aria-label:nav.footerLabel">
-          <a href="index.html#apps" data-i18n="nav.apps">Apps</a>
-          <a href="index.html#how" data-i18n="nav.how">How it works</a>
-          <a href="index.html" data-i18n="nav.browse">Browse apps</a>
+        <nav class="footer-nav" aria-label="روابط التذييل" data-i18n-attr="aria-label:nav.footerLabel">
+          <a href="index.html#apps" data-i18n="nav.apps">التطبيقات</a>
+          <a href="index.html#how" data-i18n="nav.how">كيف يعمل</a>
+          <a href="index.html" data-i18n="nav.browse">تصفّح التطبيقات</a>
         </nav>
-        <p class="footer-note" data-i18n="footer.note">No accounts. No redirects. Just software.</p>
+        <p class="footer-note" data-i18n="footer.note">بلا حسابات، بلا تحويلات، برامج فقط.</p>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p data-i18n="footer.rights">© 2026 Mohamed Software Hub. All rights reserved.</p>
-      <p class="footer-demo" id="footer-demo" data-i18n="footer.demoNote" hidden>Demo catalog — all listings and download links are sample data.</p>
+      <p data-i18n="footer.rights">© 2026 Mohamed Software Hub. جميع الحقوق محفوظة.</p>
+      <p class="footer-demo" id="footer-demo" data-i18n="footer.demoNote" hidden>كتالوج تجريبي — جميع العناصر وروابط التنزيل بيانات توضيحية.</p>
     </div>
   </footer>
 
