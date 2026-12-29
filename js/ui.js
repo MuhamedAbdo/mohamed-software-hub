@@ -113,15 +113,15 @@ export function initDownloadFeedback() {
 
 function cardVersionMarkup(app) {
   if (!isMultiPlatformApp(app)) {
-    return `<dd class="mono"><bdi dir="ltr">v${escapeHtml(app.version)}</bdi></dd>`;
+    return `<dd><bdi dir="ltr" class="mono">v${escapeHtml(app.version)}</bdi></dd>`;
   }
   const lines = app.platforms
     .map(
       (variant) =>
-        `<span class="version-line"><span>${escapeHtml(t(`platform.${variant.platform}`))}</span> <bdi dir="ltr">v${escapeHtml(variant.version)}</bdi></span>`,
+        `<span class="version-line"><span dir="auto">${escapeHtml(t(`platform.${variant.platform}`))}</span> <bdi dir="ltr" class="mono">v${escapeHtml(variant.version)}</bdi></span>`,
     )
     .join('<span class="version-sep" aria-hidden="true">·</span>');
-  return `<dd class="mono multi-versions">${lines}</dd>`;
+  return `<dd class="multi-versions">${lines}</dd>`;
 }
 
 function cardDownloadControl(app, name) {

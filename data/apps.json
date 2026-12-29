@@ -1,10 +1,80 @@
 {
   "meta": {
     "schemaVersion": 2,
-    "catalogUpdatedAt": "2026-12-27",
+    "catalogUpdatedAt": "2026-12-28",
     "demo": true
   },
   "apps": [
+    {
+      "id": "cmd_ultimate_reference",
+      "name": "CMD Ultimate",
+      "description": "CMD Ultimate — تطبيق تعليمي عملي لإتقان أوامر سطر الأوامر (CMD) وPowerShell وGit من خلال التعلم التفاعلي. يجمع 194 أمرًا موزعة على 9 فئات، و6 مسارات عمل لـ Git، وبطاقات تعليمية، واختبارات تفاعلية، وأدلة عملية لحل مشكلات ويندوز، مع واجهة عربية وإنجليزية ووضعين فاتح وداكن. متاح لمنصتي Android وWindows.",
+      "icon": "assets/icons/app-cmd-ultimate.png",
+      "demo": false,
+      "comingSoon": true,
+      "localized": {
+        "ar": {
+          "name": "CMD Ultimate",
+          "description": "CMD Ultimate — تطبيق تعليمي عملي لإتقان أوامر سطر الأوامر (CMD) وPowerShell وGit من خلال التعلم التفاعلي. يجمع 194 أمرًا موزعة على 9 فئات، و6 مسارات عمل لـ Git، وبطاقات تعليمية، واختبارات تفاعلية، وأدلة عملية لحل مشكلات ويندوز، مع واجهة عربية وإنجليزية ووضعين فاتح وداكن. متاح لمنصتي Android وWindows.",
+          "interfaceNote": "الاسم الظاهر داخل التطبيق هو CMD Ultimate، بينما تستخدم حزمة Android وتسمية المشغّل الاسم الداخلي cmd_ultimate_reference.",
+          "highlights": [
+            "مكتبة من 194 أمرًا عمليًا موزعة على 9 فئات: أساسيات CMD، أساسيات PowerShell، الأقراص والتخزين، الشبكات، مراقبة وإدارة العمليات، مديرات حزم Windows، إدارة النظام، نظام الملفات، وGit & GitHub.",
+            "تفاصيل عملية لكل أمر: الشرح، الصيغة، أمثلة استخدام، الخيارات، الأخطاء الشائعة، ومستوى الخطورة حيث تتوفر هذه الحقول في البيانات.",
+            "6 مسارات عمل لـ Git: الإعداد الأول، رفع مشروع موجود إلى GitHub، سير العمل اليومي، إنشاء فرع ميزة، سير عمل الفريق، وحل تعارضات الدمج.",
+            "اختبارات تفاعلية حسب الفئة والمستوى (مبتدئ، متوسط، متقدم).",
+            "المفضلة والمجموعات المخصصة لتنظيم الأوامر وحفظها.",
+            "4 أدلة عملية لاستكشاف الأخطاء وإصلاحها: إصلاح ملفات نظام Windows عبر SFC وDISM، تشخيص مشكلات الإنترنت وDNS، مشكلات اتصال ADB ومحاكي Android، وإدارة متغيرات البيئة PATH.",
+            "واجهة عربية وإنجليزية، ووضعان فاتح وداكن، وبحث سريع عن الأوامر.",
+            "تتبع التقدم: نسبة الإنجاز والإتقان والاستمرارية اليومية."
+          ],
+          "platforms": {
+            "android": "واجهة هاتف تعتمد شريط تنقل سفليًا من خمسة أقسام (الرئيسية، المفضلة، الاختبارات، حول، الإعدادات). يتطلب Android 7.0 (API 24) أو أحدث. الإصدار 1.0.0 (versionCode 1)، الحزمة com.muhamed.cmd_ultimate_reference، وحجم APK 52.6 MB (55,121,927 بايت).",
+            "windows": "واجهة سطح مكتب بقائمة جانبية وشريط علوي وبحث سريع (Ctrl+K) ولوحة إعداد الاختبارات. الإصدار 1.0.0، وحجم المثبّت 11.1 MB (11,619,069 بايت). المثبّت غير موقّع رقميًا (NotSigned)، وقد يظهر تحذير من Windows SmartScreen عند التشغيل. الحد الأدنى لإصدار Windows غير معلن في بيانات الملف."
+          }
+        },
+        "en": {
+          "name": "CMD Ultimate",
+          "description": "CMD Ultimate — a practical learning app for mastering command-line tools (CMD), PowerShell, and Git through interactive learning. It includes 194 commands across 9 categories, 6 Git workflows, flashcards, interactive quizzes, and hands-on troubleshooting guides, with Arabic and English interfaces plus light and dark themes. Available for Android and Windows.",
+          "interfaceNote": "The in-app name is CMD Ultimate, while the Android package and launcher label use the internal name cmd_ultimate_reference.",
+          "highlights": [
+            "A library of 194 practical commands across 9 categories: CMD Basics, PowerShell Essentials, Disk & Storage, Networking, Process Monitoring, Windows Package Managers, System Administration, File System, and Git & GitHub.",
+            "Practical detail for each command: explanation, syntax, usage examples, options, common errors, and risk level where those fields are present in the data.",
+            "6 Git workflows: First Time Setup, Push Existing Project to GitHub, Daily Workflow, Create Feature Branch, Team Workflow, and Fix Merge Conflict.",
+            "Interactive quizzes by category and level (Beginner, Intermediate, Advanced).",
+            "Favorites and custom collections for organizing and saving commands.",
+            "4 troubleshooting guides: repairing corrupted Windows system files with SFC & DISM, diagnosing internet connection and DNS failures, ADB and Android emulator connection issues, and managing PATH environment variables.",
+            "Arabic and English interfaces, light and dark themes, and quick command search.",
+            "Progress tracking for completion, mastery, and daily streak."
+          ],
+          "platforms": {
+            "android": "Touch-first Android interface with a five-tab bottom navigation bar (Home, Favorites, Quiz, About, Settings). Requires Android 7.0 (API 24) or later. Version 1.0.0 (versionCode 1), package com.muhamed.cmd_ultimate_reference, APK size 52.6 MB (55,121,927 bytes).",
+            "windows": "Desktop interface with a sidebar, top bar, quick search (Ctrl+K), and quiz configuration panel. Version 1.0.0, installer size 11.1 MB (11,619,069 bytes). The installer is not digitally signed (NotSigned), so Windows SmartScreen may show a warning when it runs. The minimum Windows version is not declared in the file metadata."
+          }
+        }
+      },
+      "platforms": [
+        {
+          "platform": "android",
+          "version": "1.0.0",
+          "releaseDate": "2026-12-28",
+          "fileSize": "52.6 MB",
+          "sizeBytes": 55121927,
+          "fileName": "app-release.apk",
+          "downloadUrl": "",
+          "sha256": "42d99511b0fce80c51d9693052de251eb853279ecf3fce8134de96251bcb936e"
+        },
+        {
+          "platform": "windows",
+          "version": "1.0.0",
+          "releaseDate": "2026-04-01",
+          "fileSize": "11.1 MB",
+          "sizeBytes": 11619069,
+          "fileName": "CMD_Ultimate_Installer.exe",
+          "downloadUrl": "",
+          "sha256": "747696d645ac70be8b3754555dff508dd79b7e6785bc787bc31ea2528aa844d7"
+        }
+      ]
+    },
     {
       "id": "zaad",
       "name": "زاد",
@@ -66,6 +136,107 @@
           "onlineNote": "An internet connection is required for live Qur'an radios, downloading recitations for offline listening, and downloading adhan sounds from the cloud library. Prayer times, the Mushaf, tafsir, hadith, fiqh, adhkar, the Islamic encyclopedia, the names of Allah, and the calendar work offline."
         }
       },
+      "gallery": [
+        {
+          "src": "assets/screenshots/zaad/zaad-01-services.webp",
+          "width": 359,
+          "height": 800,
+          "alt": {
+            "ar": "الشاشة الرئيسية لتطبيق زاد: مواعيت الصلاة اليومية وشبكة خدمات التطبيق وبطاقة حديث اليوم.",
+            "en": "Zaad home screen: daily prayer times, the app services grid, and the daily-hadith card."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-02-daily-worship.webp",
+          "width": 372,
+          "height": 800,
+          "alt": {
+            "ar": "لقطة ترويجية لمتابعة العبادات اليومية: عدّاد تنازلي للصلاة القادمة وبطاقات القرآن الكريم ورمضان.",
+            "en": "Promotional shot of daily worship tracking: a countdown to the next prayer with Qur'an and Ramadan cards."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-03-qibla.webp",
+          "width": 372,
+          "height": 800,
+          "alt": {
+            "ar": "شاشة القبلة: بوصلة مباشرة تعرض اتجاه القبلة بالدرجات مع تعليمات تحريك الهاتف.",
+            "en": "Qibla screen: a live compass showing the qibla direction in degrees with a hint to move the phone."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-04-adhkar.webp",
+          "width": 373,
+          "height": 800,
+          "alt": {
+            "ar": "شبكة الأذكار اليومية: فئات أذكار الصباح والمساء والنوم والصلاة والطعام والاستيقاظ مع شاشة عدّاد.",
+            "en": "Daily adhkar grid: morning, evening, sleep, prayer, food, and waking categories with a counter screen."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-05-tasbih.webp",
+          "width": 372,
+          "height": 800,
+          "alt": {
+            "ar": "المسبحة الإلكترونية: شاشة العدّاد مع تسبيحات اليوم في الوضعين الداكن والفاتح.",
+            "en": "The digital tasbih: counter screen with today's counts in dark and light modes."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-06-recitations.webp",
+          "width": 359,
+          "height": 800,
+          "alt": {
+            "ar": "مكتبة التلاوات والإذاعات: قائمة تلاوات للقراء وقنوات إذاعات قرآنية مباشرة.",
+            "en": "Recitations and radios library: a list of recitations by reciters and live Qur'an radio channels."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-07-hadith.webp",
+          "width": 372,
+          "height": 800,
+          "alt": {
+            "ar": "مكتبة الحديث الشريف: شبكة أمهات كتب الحديث وقائمة الأحاديث مع البحث.",
+            "en": "Hadith library: a grid of the major hadith collections and a searchable hadith list."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-08-fiqh.webp",
+          "width": 340,
+          "height": 800,
+          "alt": {
+            "ar": "مكتبة الفقه الإسلامي: شبكة أبواب الفقه وقائمة الفتاوى والأحكام مع الوسوم.",
+            "en": "Islamic fiqh library: a grid of fiqh chapters and a list of fatwas with tags."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-09-names.webp",
+          "width": 375,
+          "height": 800,
+          "alt": {
+            "ar": "أسماء الله الحسنى: شبكة دوائر الأسماء وصفحة تفصيلية تعرض شرح الاسم ومعناه.",
+            "en": "The Beautiful Names of Allah: a grid of name medallions and a detail page showing an explanation of a name."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-10-calendar.webp",
+          "width": 375,
+          "height": 800,
+          "alt": {
+            "ar": "التقويم الهجري والميلادي: عرض شهري هجري وبطاقة مناسبة إسلامية مع التنبيهات.",
+            "en": "Hijri and Gregorian calendar: a Hijri month view and an Islamic-occasion card with reminders."
+          }
+        },
+        {
+          "src": "assets/screenshots/zaad/zaad-11-adhan.webp",
+          "width": 371,
+          "height": 800,
+          "alt": {
+            "ar": "مكتبة الأذان وإعدادات المواقيت: قائمة أصوات الأذان وشاشة إعدادات المواقيت في الوضع الداكن.",
+            "en": "Adhan library and prayer settings: a list of adhan sounds and the dark-mode prayer settings screen."
+          }
+        }
+      ],
       "platforms": [
         {
           "platform": "android",

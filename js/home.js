@@ -1,4 +1,4 @@
-import { initI18n, t } from './i18n.js';
+import { initI18n, t, appsWord } from './i18n.js';
 import {
   appPlatforms,
   appUrl,
@@ -75,10 +75,10 @@ function renderLatest(app) {
     ? app.platforms
         .map(
           (variant) =>
-            `<span class="meta-chip mono"><span>${escapeHtml(t(`platform.${variant.platform}`))}</span> <bdi dir="ltr">v${escapeHtml(variant.version)}</bdi></span>`,
+            `<span class="meta-chip"><span dir="auto">${escapeHtml(t(`platform.${variant.platform}`))}</span> <bdi dir="ltr" class="mono">v${escapeHtml(variant.version)}</bdi></span>`,
         )
         .join('')
-    : `<span class="meta-chip mono"><bdi dir="ltr">v${escapeHtml(app.version)}</bdi></span>`;
+    : `<span class="meta-chip"><bdi dir="ltr" class="mono">v${escapeHtml(app.version)}</bdi></span>`;
   const sourceLabel = multi ? t('hero.consoleMetaMulti') : t('hero.consoleMeta');
   els.latest.innerHTML = `${promptMarkup()}
     <a class="latest-card" href="${escapeHtml(url)}" aria-label="${escapeHtml(t('card.detailsAria', { name: content.name }))}">
@@ -143,7 +143,11 @@ function renderCatalog() {
   });
 
   if (!total) {
-    els.resultCount.textContent = t('catalog.resultCount', { shown: 0, total: 0 });
+    els.resultCount.textContent = t('catalog.resultCount', {
+      shown: 0,
+      total: 0,
+      word: appsWord(0),
+    });
     els.region.innerHTML = statePanel({
       icon: ICONS.grid,
       title: t('catalog.noAppsTitle'),
@@ -154,7 +158,11 @@ function renderCatalog() {
   }
 
   const visible = filterApps(state.apps, { platform: state.platform, query: state.query });
-  els.resultCount.textContent = t('catalog.resultCount', { shown: visible.length, total });
+  els.resultCount.textContent = t('catalog.resultCount', {
+    shown: visible.length,
+    total,
+    word: appsWord(total),
+  });
 
   if (!visible.length) {
     els.region.innerHTML = statePanel({
@@ -208,7 +216,7 @@ async function load() {
     }
     renderCatalog();
   } catch (error) {
-    console.error('[Mohamed Software Hub] Failed to load catalog:', error);
+    console.error('[Madar] Failed to load catalog:', error);
     state.error = error;
     renderLatestMessage(t('catalog.errorTitle'));
     renderCatalogError(error);

@@ -11,21 +11,21 @@ export const LOCALE_META = {
 
 const messages = {
   ar: {
-    'meta.homeTitle': 'Mohamed Software Hub — تطبيقات وأدوات من محمد في مكان واحد',
+    'meta.homeTitle': 'Madar — Apps, Tools & More | تطبيقات وأدوات وبرامج',
     'meta.homeDescription':
-      'تعرّف على تطبيقات أندرويد وبرامج ويندوز وإصدارات لينكس من محمد، مع تفاصيل الإصدارات وملاحظات التحديث وحالة الإتاحة. بدون حساب.',
-    'meta.notFoundTitle': 'الصفحة غير موجودة — Mohamed Software Hub',
-    'meta.notFoundDescription': 'الصفحة التي تبحث عنها غير موجودة على Mohamed Software Hub.',
-    'meta.detailsTitle': 'تفاصيل الإصدار — Mohamed Software Hub',
+      'مدار (Madar) — تطبيقات وأدوات وبرامج لنظامي Android وWindows وأكثر. استعرض تفاصيل الإصدارات وأحجام الملفات وملاحظات التحديث وحالة الإتاحة، مع واجهة عربية وإنجليزية. بلا حسابات.',
+    'meta.notFoundTitle': 'الصفحة غير موجودة — Madar',
+    'meta.notFoundDescription': 'الصفحة التي تبحث عنها غير موجودة على Madar.',
+    'meta.detailsTitle': 'تفاصيل الإصدار — Madar',
     'meta.detailsDescription':
-      'تفاصيل الإصدار وسجل التغييرات وحالة الإتاحة لتطبيق على Mohamed Software Hub.',
-    'meta.ogTitle': 'Mohamed Software Hub',
-    'meta.ogDescription': 'تطبيقات وأدوات من محمد في مكان واحد.',
+      'تفاصيل الإصدار وسجل التغييرات وحالة الإتاحة لتطبيق على Madar.',
+    'meta.ogTitle': 'Madar — Apps, Tools & More',
+    'meta.ogDescription': 'تطبيقات وأدوات وأكثر — Your Software Journey ... Around the World.',
 
     'a11y.skip': 'تخطَّ إلى المحتوى الرئيسي',
     'a11y.language': 'اللغة',
 
-    'nav.homeAria': 'Mohamed Software Hub — الصفحة الرئيسية',
+    'nav.homeAria': 'Madar — Apps, Tools & More — الصفحة الرئيسية',
     'nav.primary': 'التنقل الرئيسي',
     'nav.footerLabel': 'روابط التذييل',
     'nav.apps': 'التطبيقات',
@@ -36,26 +36,26 @@ const messages = {
     'notFound.title': 'هذه الصفحة سلكت طريقًا غير متوقع.',
     'notFound.body':
       'الصفحة التي تبحث عنها غير موجودة أو نُقلت. كل التطبيقات وملاحظات الإصدارات تجدها في الصفحة الرئيسية.',
-    'notFound.cta': 'العودة إلى Mohamed Software Hub',
+    'notFound.cta': 'العودة إلى Madar',
 
     'notice.demo':
       'كتالوج تجريبي — العناصر المعلَّمة بـ«عيّنة» بيانات توضيحية، وتُعرض بيانات التطبيقات الحقيقية كما هي. استبدل روابط التنزيل المؤقتة في \u2066data/apps.json\u2069 بملفات GitHub Releases الحقيقية.',
 
-    'hero.eyebrow': 'منصة برمجية مستقلة',
+    'hero.eyebrow': 'Your Software Journey ... Around the World',
     'hero.statsLabel': 'نظرة سريعة على الكتالوج',
     'hero.latestRegion': 'أحدث إصدار',
-    'hero.titleLine1': 'تطبيقات وأدوات،',
+    'hero.titleLine1': 'تطبيقات وأدوات وأكثر،',
     'hero.titleAccent': 'في مكان واحد.',
     'hero.lead':
-      'تطبيقات أندرويد وبرامج ويندوز وإصدارات لينكس من محمد — مع تفاصيل الإصدارات وملاحظات التحديث، وروابط تنزيل مباشرة من GitHub Releases عند إتاحتها. بلا حسابات، بلا تحويلات، وبلا انتظار.',
+      'استكشف تطبيقات Android وبرامج Windows وأدوات مختارة من Madar — مع تفاصيل الإصدارات وملاحظات التحديث وحالة الإتاحة. رحلتك البرمجية حول العالم، بلا حسابات وبلا تعقيد.',
     'hero.browse': 'تصفّح الكتالوج',
     'hero.how': 'كيف يعمل الموقع',
     'hero.statApps': 'تطبيقات وأدوات',
     'hero.statPlatforms': 'المنصات',
     'hero.statAccounts': 'حسابات مطلوبة',
-    'hero.consoleTitle': 'hub · latest-release',
+    'hero.consoleTitle': 'madar · latest-release',
     'hero.consoleTag': 'بث مباشر',
-    'hero.consoleCommand': 'hub latest',
+    'hero.consoleCommand': 'madar latest',
     'hero.latestBadge': 'أحدث إصدار',
     'hero.viewRelease': 'عرض الإصدار',
     'hero.consoleMeta': 'عبر GitHub Releases',
@@ -71,7 +71,7 @@ const messages = {
     'catalog.clearSearch': 'مسح البحث',
     'catalog.filterLabel': 'التصفية حسب المنصة',
     'catalog.all': 'الكل',
-    'catalog.resultCount': 'عرض {shown} من {total} تطبيق',
+    'catalog.resultCount': 'عرض {shown} من {total} {word}',
     'catalog.loading': 'جارٍ تحميل الكتالوج…',
     'catalog.emptyTitle': 'لا توجد تطبيقات تطابق بحثك.',
     'catalog.emptyBody': 'جرّب كلمة مختلفة أو امسح عوامل التصفية لرؤية الكتالوج كاملًا.',
@@ -125,17 +125,18 @@ const messages = {
       'عند إتاحة الملف، يحفظه متصفحك مباشرةً. صيغ APK وEXE وMSI وZIP وAppImage وDEB وRPM مدعومة جميعها.',
 
     'footer.tagline':
-      'تطبيقات وأدوات من محمد، مصنوعة بعناية وتُتاح عبر GitHub Releases عند إطلاقها.',
+      'تطبيقات وأدوات وأكثر من \u2068Madar\u2069 — \u2068Your Software Journey ... Around the World.\u2069 مصنوعة بعناية وتُتاح عبر GitHub Releases عند إطلاقها.',
     'footer.note': 'بلا حسابات، بلا تحويلات، برامج فقط.',
-    'footer.rights': '© {year} Mohamed Software Hub. جميع الحقوق محفوظة.',
+    'footer.rights': '\u2068© {year} Madar — Apps, Tools & More.\u2069 جميع الحقوق محفوظة.',
     'footer.demoNote': 'كتالوج تجريبي — العناصر المعلَّمة بـ«عيّنة» وروابط تنزيلها بيانات توضيحية.',
+    'footer.github': 'مستودع الموقع على GitHub',
 
     'details.breadcrumbLabel': 'مسار التنقل',
     'details.back': 'العودة إلى جميع التطبيقات',
     'details.loading': 'جارٍ تحميل الإصدار…',
     'details.loadingName': 'جارٍ تحميل الإصدار',
     'details.loadingDescription':
-      'جارٍ تحميل تفاصيل الإصدار وسجل التغييرات وحالة الإتاحة من Mohamed Software Hub.',
+      'جارٍ تحميل تفاصيل الإصدار وسجل التغييرات وحالة الإتاحة من Madar.',
     'details.factVersion': 'الإصدار',
     'details.factPlatforms': 'المنصات',
     'details.factUpdated': 'آخر تحديث',
@@ -172,7 +173,7 @@ const messages = {
     'details.demoTitle': 'عنصر تجريبي',
     'details.demoBody':
       'هذه بيانات توضيحية، لذا لا يوجد ملف مرفق بعد. في \u2066data/apps.json\u2069، استبدل \u2066downloadUrl\u2069 برابط ملف الإصدار الحقيقي وأزل علامة \u2066demo\u2069.',
-    'details.metaTitle': '{name} — Mohamed Software Hub',
+    'details.metaTitle': '{name} — Madar',
     'details.metaDescription': 'نزّل {name} الإصدار {version} لمنصة {platform}. {description}',
     'details.metaDescriptionMulti': 'نزّل {name} لمنصات {platforms}. {description}',
     'details.metaDescriptionComingSoon': '{name} — سيتاح للتنزيل قريبًا. {description}',
@@ -183,31 +184,36 @@ const messages = {
     'details.notFoundBody':
       'قد يكون الرابط قديمًا، أو ربما أُزيل التطبيق من الكتالوج.',
     'details.notFoundAction': 'العودة إلى الكتالوج',
+    'details.metaNotFoundTitle': 'التطبيق غير موجود — Madar',
     'details.relatedEyebrow': 'تابع الاستكشاف',
     'details.relatedTitle': 'المزيد لمنصة {platform}',
     'details.relatedTitleMulti': 'المزيد من التطبيقات',
     'details.viewAll': 'عرض جميع التطبيقات',
+    'details.galleryEyebrow': 'الصور',
+    'details.galleryTitle': 'معرض الصور',
+    'details.galleryHint': 'اضغط على أي صورة لعرضها بحجم أكبر.',
+    'lightbox.close': 'إغلاق',
     'details.errorTitle': 'تعذّر تحميل هذا الإصدار.',
 
     'toast.demoDownload':
       'عنصر تجريبي — لا يوجد ملف مرفق بعد. أضف رابط GitHub Releases في \u2066data/apps.json\u2069 لتفعيل هذا التنزيل.',
   },
   en: {
-    'meta.homeTitle': 'Mohamed Software Hub — Apps & tools by Mohamed in one place',
+    'meta.homeTitle': 'Madar — Apps, Tools & More',
     'meta.homeDescription':
-      "Explore Mohamed's Android apps, Windows programs, and Linux builds, with release details, changelogs, and availability. No account required.",
-    'meta.notFoundTitle': 'Page not found — Mohamed Software Hub',
-    'meta.notFoundDescription': 'The page you are looking for does not exist on Mohamed Software Hub.',
-    'meta.detailsTitle': 'Release details — Mohamed Software Hub',
+      'Explore Android apps, Windows programs, and more from Madar, with release details, file sizes, changelogs, and availability. Your Software Journey ... Around the World — no account required.',
+    'meta.notFoundTitle': 'Page not found — Madar',
+    'meta.notFoundDescription': 'The page you are looking for does not exist on Madar.',
+    'meta.detailsTitle': 'Release details — Madar',
     'meta.detailsDescription':
-      'Release details, changelog, and availability for an app on Mohamed Software Hub.',
-    'meta.ogTitle': 'Mohamed Software Hub',
-    'meta.ogDescription': 'Apps and tools by Mohamed, all in one place.',
+      'Release details, changelog, and availability for an app on Madar.',
+    'meta.ogTitle': 'Madar — Apps, Tools & More',
+    'meta.ogDescription': 'Apps, tools, and more — Your Software Journey ... Around the World.',
 
     'a11y.skip': 'Skip to main content',
     'a11y.language': 'Language',
 
-    'nav.homeAria': 'Mohamed Software Hub — home',
+    'nav.homeAria': 'Madar — Apps, Tools & More — home',
     'nav.primary': 'Primary',
     'nav.footerLabel': 'Footer',
     'nav.apps': 'Apps',
@@ -217,27 +223,27 @@ const messages = {
     'notFound.eyebrow': 'Error 404',
     'notFound.title': 'This page took an unexpected detour.',
     'notFound.body':
-      'The page you are looking for does not exist or has moved. Every app and release note lives on the main hub.',
-    'notFound.cta': 'Back to Mohamed Software Hub',
+      'The page you are looking for does not exist or has moved. Every app and release note lives on the main page.',
+    'notFound.cta': 'Back to Madar',
 
     'notice.demo':
       'Demo catalog — items marked “Sample” use sample data, while real app listings keep their actual details. Replace the placeholder download links in data/apps.json with real GitHub Releases assets.',
 
-    'hero.eyebrow': 'Independent software hub',
+    'hero.eyebrow': 'Your Software Journey ... Around the World',
     'hero.statsLabel': 'Catalog at a glance',
     'hero.latestRegion': 'Latest release',
-    'hero.titleLine1': 'Apps & tools,',
+    'hero.titleLine1': 'Apps, tools & more,',
     'hero.titleAccent': 'all in one place.',
     'hero.lead':
-      'Android apps, Windows programs, and Linux builds by Mohamed — with release details, clear notes, and direct download links from GitHub Releases when available. No accounts. No redirects. No waiting.',
+      'Explore Android apps, Windows programs, and more from Madar — with release details, clear notes, and availability at a glance. Your software journey around the world, with no accounts and no clutter.',
     'hero.browse': 'Browse the catalog',
-    'hero.how': 'How the hub works',
+    'hero.how': 'How Madar works',
     'hero.statApps': 'Apps & tools',
     'hero.statPlatforms': 'Platforms',
     'hero.statAccounts': 'Accounts needed',
-    'hero.consoleTitle': 'hub · latest-release',
+    'hero.consoleTitle': 'madar · latest-release',
     'hero.consoleTag': 'live feed',
-    'hero.consoleCommand': 'hub latest',
+    'hero.consoleCommand': 'madar latest',
     'hero.latestBadge': 'Latest release',
     'hero.viewRelease': 'View release',
     'hero.consoleMeta': 'Via GitHub Releases',
@@ -253,7 +259,7 @@ const messages = {
     'catalog.clearSearch': 'Clear search',
     'catalog.filterLabel': 'Filter by platform',
     'catalog.all': 'All platforms',
-    'catalog.resultCount': 'Showing {shown} of {total} apps',
+    'catalog.resultCount': 'Showing {shown} of {total} {word}',
     'catalog.loading': 'Loading the catalog…',
     'catalog.emptyTitle': 'No apps match your search.',
     'catalog.emptyBody': 'Try a different keyword or clear the filters to see the full catalog.',
@@ -307,17 +313,18 @@ const messages = {
       'Once a file is available, your browser saves it directly. APK, EXE, MSI, ZIP, AppImage, DEB, and RPM are all supported.',
 
     'footer.tagline':
-      'Apps and tools by Mohamed. Built with care and offered through GitHub Releases when available.',
+      'Apps, tools, and more from Madar — Your Software Journey ... Around the World. Built with care and offered through GitHub Releases when available.',
     'footer.note': 'No accounts. No redirects. Just software.',
-    'footer.rights': '© {year} Mohamed Software Hub. All rights reserved.',
+    'footer.rights': '© {year} Madar — Apps, Tools & More. All rights reserved.',
     'footer.demoNote': 'Demo catalog — items marked “Sample” and their download links are sample data.',
+    'footer.github': 'GitHub repository',
 
     'details.breadcrumbLabel': 'Breadcrumb',
     'details.back': 'Back to all apps',
     'details.loading': 'Loading release…',
     'details.loadingName': 'Loading release',
     'details.loadingDescription':
-      'Loading release details, changelog, and availability from Mohamed Software Hub.',
+      'Loading release details, changelog, and availability from Madar.',
     'details.factVersion': 'Version',
     'details.factPlatforms': 'Platforms',
     'details.factUpdated': 'Last updated',
@@ -354,7 +361,7 @@ const messages = {
     'details.demoTitle': 'Sample listing',
     'details.demoBody':
       'This is demo data, so no file is attached yet. In data/apps.json, replace downloadUrl with your real release asset link and remove the demo flag.',
-    'details.metaTitle': '{name} — Mohamed Software Hub',
+    'details.metaTitle': '{name} — Madar',
     'details.metaDescription': 'Download {name} v{version} for {platform}. {description}',
     'details.metaDescriptionMulti': 'Download {name} for {platforms}. {description}',
     'details.metaDescriptionComingSoon': '{name} — coming soon. {description}',
@@ -365,10 +372,15 @@ const messages = {
     'details.notFoundBody':
       'The link may be outdated, or the app may have been removed from the catalog.',
     'details.notFoundAction': 'Back to the catalog',
+    'details.metaNotFoundTitle': 'App not found — Madar',
     'details.relatedEyebrow': 'Keep exploring',
     'details.relatedTitle': 'More for {platform}',
     'details.relatedTitleMulti': 'More apps',
     'details.viewAll': 'View all apps',
+    'details.galleryEyebrow': 'Screenshots',
+    'details.galleryTitle': 'Image gallery',
+    'details.galleryHint': 'Tap an image to view it larger.',
+    'lightbox.close': 'Close',
     'details.errorTitle': "We couldn't load this release.",
 
     'toast.demoDownload':
@@ -510,6 +522,17 @@ export function translateIn(locale, key, vars = {}) {
   return template.replace(/\{(\w+)\}/g, (match, name) =>
     Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : match,
   );
+}
+
+export function appsWord(count) {
+  const n = Number.isFinite(count) ? Math.abs(Math.trunc(count)) : 0;
+  if (currentLocale === 'ar') {
+    if (n === 1) return 'تطبيق';
+    if (n === 2) return 'تطبيقين';
+    if (n >= 3 && n <= 10) return 'تطبيقات';
+    return 'تطبيق';
+  }
+  return n === 1 ? 'app' : 'apps';
 }
 
 export function t(key, vars = {}) {
