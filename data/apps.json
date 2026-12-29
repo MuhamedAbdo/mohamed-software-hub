@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 2,
-    "catalogUpdatedAt": "2026-12-28",
+    "catalogUpdatedAt": "2026-12-29",
     "demo": true
   },
   "apps": [
@@ -11,12 +11,12 @@
       "description": "CMD Ultimate — تطبيق تعليمي عملي لإتقان أوامر سطر الأوامر (CMD) وPowerShell وGit من خلال التعلم التفاعلي. يجمع 194 أمرًا موزعة على 9 فئات، و6 مسارات عمل لـ Git، وبطاقات تعليمية، واختبارات تفاعلية، وأدلة عملية لحل مشكلات ويندوز، مع واجهة عربية وإنجليزية ووضعين فاتح وداكن. متاح لمنصتي Android وWindows.",
       "icon": "assets/icons/app-cmd-ultimate.png",
       "demo": false,
-      "comingSoon": true,
+      "comingSoon": false,
       "localized": {
         "ar": {
           "name": "CMD Ultimate",
           "description": "CMD Ultimate — تطبيق تعليمي عملي لإتقان أوامر سطر الأوامر (CMD) وPowerShell وGit من خلال التعلم التفاعلي. يجمع 194 أمرًا موزعة على 9 فئات، و6 مسارات عمل لـ Git، وبطاقات تعليمية، واختبارات تفاعلية، وأدلة عملية لحل مشكلات ويندوز، مع واجهة عربية وإنجليزية ووضعين فاتح وداكن. متاح لمنصتي Android وWindows.",
-          "interfaceNote": "الاسم الظاهر داخل التطبيق هو CMD Ultimate، بينما تستخدم حزمة Android وتسمية المشغّل الاسم الداخلي cmd_ultimate_reference.",
+          "interfaceNote": "الاسم الظاهر داخل التطبيق وعلى أيقونة Android هو CMD Ultimate، بينما تستخدم حزمة Android الاسم الداخلي com.muhamed.cmd_ultimate_reference.",
           "highlights": [
             "مكتبة من 194 أمرًا عمليًا موزعة على 9 فئات: أساسيات CMD، أساسيات PowerShell، الأقراص والتخزين، الشبكات، مراقبة وإدارة العمليات، مديرات حزم Windows، إدارة النظام، نظام الملفات، وGit & GitHub.",
             "تفاصيل عملية لكل أمر: الشرح، الصيغة، أمثلة استخدام، الخيارات، الأخطاء الشائعة، ومستوى الخطورة حيث تتوفر هذه الحقول في البيانات.",
@@ -28,14 +28,14 @@
             "تتبع التقدم: نسبة الإنجاز والإتقان والاستمرارية اليومية."
           ],
           "platforms": {
-            "android": "واجهة هاتف تعتمد شريط تنقل سفليًا من خمسة أقسام (الرئيسية، المفضلة، الاختبارات، حول، الإعدادات). يتطلب Android 7.0 (API 24) أو أحدث. الإصدار 1.0.0 (versionCode 1)، الحزمة com.muhamed.cmd_ultimate_reference، وحجم APK 52.6 MB (55,121,927 بايت).",
-            "windows": "واجهة سطح مكتب بقائمة جانبية وشريط علوي وبحث سريع (Ctrl+K) ولوحة إعداد الاختبارات. الإصدار 1.0.0، وحجم المثبّت 11.1 MB (11,619,069 بايت). المثبّت غير موقّع رقميًا (NotSigned)، وقد يظهر تحذير من Windows SmartScreen عند التشغيل. الحد الأدنى لإصدار Windows غير معلن في بيانات الملف."
+            "android": "واجهة هاتف تعتمد شريط تنقل سفليًا من خمسة أقسام (الرئيسية، المفضلة، الاختبارات، حول، الإعدادات). يتطلب Android 7.0 (API 24) أو أحدث. الإصدار 1.0.0 (versionCode 1)، الحزمة com.muhamed.cmd_ultimate_reference، وحجم APK 52.6 MB (55,121,931 بايت).",
+            "windows": "واجهة سطح مكتب بقائمة جانبية وشريط علوي وبحث سريع (Ctrl+K) ولوحة إعداد الاختبارات. الإصدار 1.0.0، وحجم المثبّت 10.6 MB (11,137,260 بايت). المثبّت غير موقّع رقميًا (NotSigned)، وقد يظهر تحذير من Windows SmartScreen عند التشغيل. الحد الأدنى لإصدار Windows غير معلن في بيانات الملف."
           }
         },
         "en": {
           "name": "CMD Ultimate",
           "description": "CMD Ultimate — a practical learning app for mastering command-line tools (CMD), PowerShell, and Git through interactive learning. It includes 194 commands across 9 categories, 6 Git workflows, flashcards, interactive quizzes, and hands-on troubleshooting guides, with Arabic and English interfaces plus light and dark themes. Available for Android and Windows.",
-          "interfaceNote": "The in-app name is CMD Ultimate, while the Android package and launcher label use the internal name cmd_ultimate_reference.",
+          "interfaceNote": "The in-app name and Android launcher label are CMD Ultimate, while the Android package name uses the internal name com.muhamed.cmd_ultimate_reference.",
           "highlights": [
             "A library of 194 practical commands across 9 categories: CMD Basics, PowerShell Essentials, Disk & Storage, Networking, Process Monitoring, Windows Package Managers, System Administration, File System, and Git & GitHub.",
             "Practical detail for each command: explanation, syntax, usage examples, options, common errors, and risk level where those fields are present in the data.",
@@ -47,8 +47,8 @@
             "Progress tracking for completion, mastery, and daily streak."
           ],
           "platforms": {
-            "android": "Touch-first Android interface with a five-tab bottom navigation bar (Home, Favorites, Quiz, About, Settings). Requires Android 7.0 (API 24) or later. Version 1.0.0 (versionCode 1), package com.muhamed.cmd_ultimate_reference, APK size 52.6 MB (55,121,927 bytes).",
-            "windows": "Desktop interface with a sidebar, top bar, quick search (Ctrl+K), and quiz configuration panel. Version 1.0.0, installer size 11.1 MB (11,619,069 bytes). The installer is not digitally signed (NotSigned), so Windows SmartScreen may show a warning when it runs. The minimum Windows version is not declared in the file metadata."
+            "android": "Touch-first Android interface with a five-tab bottom navigation bar (Home, Favorites, Quiz, About, Settings). Requires Android 7.0 (API 24) or later. Version 1.0.0 (versionCode 1), package com.muhamed.cmd_ultimate_reference, APK size 52.6 MB (55,121,931 bytes).",
+            "windows": "Desktop interface with a sidebar, top bar, quick search (Ctrl+K), and quiz configuration panel. Version 1.0.0, installer size 10.6 MB (11,137,260 bytes). The installer is not digitally signed (NotSigned), so Windows SmartScreen may show a warning when it runs. The minimum Windows version is not declared in the file metadata."
           }
         }
       },
@@ -56,22 +56,22 @@
         {
           "platform": "android",
           "version": "1.0.0",
-          "releaseDate": "2026-12-28",
+          "releaseDate": "2026-12-29",
           "fileSize": "52.6 MB",
-          "sizeBytes": 55121927,
-          "fileName": "app-release.apk",
-          "downloadUrl": "",
-          "sha256": "42d99511b0fce80c51d9693052de251eb853279ecf3fce8134de96251bcb936e"
+          "sizeBytes": 55121931,
+          "fileName": "CMD_Ultimate_Android_v1.0.0.apk",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/cmd-ultimate-v1.0.0/CMD_Ultimate_Android_v1.0.0.apk",
+          "sha256": "45a950f9de70802a511026a8bff3bedda1fbbba0360d840977278f1cbdda0b89"
         },
         {
           "platform": "windows",
           "version": "1.0.0",
           "releaseDate": "2026-04-01",
-          "fileSize": "11.1 MB",
-          "sizeBytes": 11619069,
+          "fileSize": "10.6 MB",
+          "sizeBytes": 11137260,
           "fileName": "CMD_Ultimate_Installer.exe",
-          "downloadUrl": "",
-          "sha256": "747696d645ac70be8b3754555dff508dd79b7e6785bc787bc31ea2528aa844d7"
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/cmd-ultimate-v1.0.0/CMD_Ultimate_Installer.exe",
+          "sha256": "556b1e36240fdbaccabd12f5c7f5b6b50b3813348f88c697d1b6a974ff328613"
         }
       ]
     },
