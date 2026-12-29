@@ -8,9 +8,10 @@ export const PLATFORM_ICONS = {
   linux: 'assets/icons/platform-linux.svg',
 };
 
-const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ID_PATTERN = /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const ICON_PATTERN = /^assets\/icons\/[A-Za-z0-9][A-Za-z0-9/_-]*\.(?:svg|png|webp|jpe?g)$/i;
+const GALLERY_SRC_PATTERN = /^assets\/screenshots\/[A-Za-z0-9-]+\/[A-Za-z0-9-]+\.(?:png|webp|jpe?g)$/i;
 const RELEASE_ASSET_PATH = /^\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/([^/]+)$/;
 const REQUIRED_TEXT_FIELDS = [
   'id',
@@ -164,6 +165,35 @@ function normalizeLocalizedContent(raw) {
   return localized;
 }
 
+function normalizeGallery(raw) {
+  if (!Array.isArray(raw)) return [];
+  const gallery = [];
+  const seenSrc = new Set();
+
+  raw.forEach((item) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return;
+    const src = typeof item.src === 'string' ? item.src.trim() : '';
+    if (!GALLERY_SRC_PATTERN.test(src) || src.includes('..') || seenSrc.has(src)) return;
+
+    const alt = item.alt && typeof item.alt === 'object' && !Array.isArray(item.alt) ? item.alt : {};
+    const altEntry = {};
+    for (const locale of SUPPORTED_LOCALES) {
+      const value = typeof alt[locale] === 'string' ? alt[locale].trim() : '';
+      if (value) altEntry[locale] = value;
+    }
+    if (!Object.keys(altEntry).length) return;
+
+    const entry = { src, alt: altEntry };
+    if (Number.isInteger(item.width) && item.width > 0 && item.width <= 4096) entry.width = item.width;
+    if (Number.isInteger(item.height) && item.height > 0 && item.height <= 4096) entry.height = item.height;
+
+    seenSrc.add(src);
+    gallery.push(entry);
+  });
+
+  return gallery;
+}
+
 function normalizePlatformVariant(raw, appDemo, appComingSoon = false) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return { errors: ['platform entry is not an object'] };
@@ -253,7 +283,7 @@ function normalizeMultiPlatformApp(raw) {
 
   const id = raw.id.trim();
   const icon = raw.icon.trim();
-  if (!ID_PATTERN.test(id)) errors.push('id may only contain lowercase letters, numbers, and single hyphens');
+  if (!ID_PATTERN.test(id)) errors.push('id may only contain lowercase letters, numbers, and single hyphens or underscores');
   if (!ICON_PATTERN.test(icon) || icon.includes('..')) {
     errors.push('icon must be a local file inside assets/icons/');
   }
@@ -283,6 +313,7 @@ function normalizeMultiPlatformApp(raw) {
   if (errors.length) return { errors };
 
   const localized = normalizeLocalizedContent(raw.localized);
+  const gallery = normalizeGallery(raw.gallery);
   const latestReleaseDate = platforms
     .map((variant) => variant.releaseDate)
     .sort((a, b) => b.localeCompare(a))[0];
@@ -316,6 +347,7 @@ function normalizeMultiPlatformApp(raw) {
       description: raw.description.trim(),
       icon,
       localized,
+      ...(gallery.length ? { gallery } : {}),
       platforms,
       platform: primary.platform,
       version: primary.version,
@@ -358,6 +390,8 @@ function normalizeApp(raw) {
 
   if (errors.length) return { errors };
 
+  const gallery = normalizeGallery(raw.gallery);
+
   const app = {
     id: raw.id.trim(),
     name: raw.name.trim(),
@@ -373,7 +407,7 @@ function normalizeApp(raw) {
     comingSoon: raw.comingSoon === true,
   };
 
-  if (!ID_PATTERN.test(app.id)) errors.push('id may only contain lowercase letters, numbers, and single hyphens');
+  if (!ID_PATTERN.test(app.id)) errors.push('id may only contain lowercase letters, numbers, and single hyphens or underscores');
   if (!PLATFORMS.includes(app.platform)) errors.push(`platform must be one of: ${PLATFORMS.join(', ')}`);
   if (!isValidIsoDate(app.releaseDate)) errors.push('releaseDate must be a valid YYYY-MM-DD date');
   if (!ICON_PATTERN.test(app.icon) || app.icon.includes('..')) {
@@ -391,6 +425,7 @@ function normalizeApp(raw) {
   return {
     app: {
       ...app,
+      ...(gallery.length ? { gallery } : {}),
       fileName: getFileName(app.downloadUrl),
       fileFormat: getFileFormat(app.downloadUrl),
       formatLabel: formatFileFormat(getFileFormat(app.downloadUrl)),
@@ -418,14 +453,14 @@ function normalizeCatalog(payload) {
     if (raw?.hidden === true) return;
     const { app, errors = [], warnings = [] } = normalizeApp(raw);
     if (errors.length) {
-      console.warn(`[Mohamed Software Hub] Skipped apps[${index}]: ${errors.join('; ')}`);
+      console.warn(`[Madar] Skipped apps[${index}]: ${errors.join('; ')}`);
       return;
     }
     if (seenIds.has(app.id)) {
-      console.warn(`[Mohamed Software Hub] Skipped apps[${index}]: duplicate id "${app.id}"`);
+      console.warn(`[Madar] Skipped apps[${index}]: duplicate id "${app.id}"`);
       return;
     }
-    warnings.forEach((warning) => console.warn(`[Mohamed Software Hub] "${app.id}": ${warning}`));
+    warnings.forEach((warning) => console.warn(`[Madar] "${app.id}": ${warning}`));
     seenIds.add(app.id);
     apps.push(app);
   });

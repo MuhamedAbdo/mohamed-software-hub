@@ -1,4 +1,4 @@
-import { initI18n, t, withLocale } from './i18n.js';
+import { initI18n, t, withLocale, getLocale } from './i18n.js';
 import {
   appPlatforms,
   catalogErrorMessage,
@@ -28,14 +28,19 @@ const state = {
   error: null,
 };
 
-function setDocumentMeta(titleName, description) {
-  document.title = t('details.metaTitle', { name: titleName });
+function setDocumentMeta(titleName, description, titleOverride = null) {
+  const title = titleOverride ?? t('details.metaTitle', { name: titleName });
+  document.title = title;
   const meta = document.querySelector('meta[name="description"]');
   if (meta && description) meta.setAttribute('content', description);
   const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.setAttribute('content', t('details.metaTitle', { name: titleName }));
+  if (ogTitle) ogTitle.setAttribute('content', title);
   const ogDescription = document.querySelector('meta[property="og:description"]');
   if (ogDescription && description) ogDescription.setAttribute('content', description);
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  if (twitterTitle) twitterTitle.setAttribute('content', title);
+  const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+  if (twitterDescription && description) twitterDescription.setAttribute('content', description);
 }
 
 function renderLoading() {
@@ -315,7 +320,86 @@ function relatedSection(app, apps) {
   </section>`;
 }
 
+let lightboxOpen = false;
+let lightboxTrigger = null;
+
+function galleryAlt(item) {
+  const alt = item?.alt ?? {};
+  return alt[getLocale()] || alt.ar || alt.en || '';
+}
+
+function gallerySection(app) {
+  const gallery = app.gallery;
+  if (!Array.isArray(gallery) || !gallery.length) return '';
+
+  return `<section class="release-notes gallery-section" aria-labelledby="gallery-title">
+    <div class="release-notes-head">
+      <div>
+        <p class="eyebrow">${escapeHtml(t('details.galleryEyebrow'))}</p>
+        <h2 id="gallery-title">${escapeHtml(t('details.galleryTitle'))}</h2>
+      </div>
+      <p class="gallery-hint">${escapeHtml(t('details.galleryHint'))}</p>
+    </div>
+    <div class="gallery-grid">
+      ${gallery
+        .map((item, index) => {
+          const alt = galleryAlt(item);
+          const ratio = item.width && item.height ? `${item.width} / ${item.height}` : '9 / 19';
+          const dims = item.width && item.height ? ` width="${item.width}" height="${item.height}"` : '';
+          return `<button type="button" class="gallery-item" style="--gallery-ratio: ${ratio}" data-gallery-index="${index}">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async"${dims}>
+          </button>`;
+        })
+        .join('')}
+    </div>
+    <div class="lightbox" data-lightbox hidden>
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" alt="" decoding="async">
+        <figcaption class="lightbox-caption" dir="auto"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-close" data-lightbox-close>
+        <span>${escapeHtml(t('lightbox.close'))}</span>${ICONS.close}
+      </button>
+    </div>
+  </section>`;
+}
+
+function openLightbox(index) {
+  const item = state.app?.gallery?.[index];
+  const box = root.querySelector('.lightbox');
+  if (!item || !box) return;
+
+  const image = box.querySelector('.lightbox-image');
+  const caption = box.querySelector('.lightbox-caption');
+  const alt = galleryAlt(item);
+
+  image.src = item.src;
+  image.alt = alt;
+  caption.textContent = alt;
+  lightboxTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  lightboxOpen = true;
+  box.hidden = false;
+  document.body.classList.add('lightbox-open');
+  box.querySelector('.lightbox-close').focus();
+}
+
+function closeLightbox() {
+  if (!lightboxOpen) return;
+  lightboxOpen = false;
+  document.body.classList.remove('lightbox-open');
+  const box = root.querySelector('.lightbox');
+  if (box) {
+    box.hidden = true;
+    const image = box.querySelector('.lightbox-image');
+    if (image) image.removeAttribute('src');
+  }
+  if (lightboxTrigger && document.contains(lightboxTrigger)) lightboxTrigger.focus();
+  lightboxTrigger = null;
+}
+
 function renderApp(app, apps) {
+  closeLightbox();
   const content = getAppContent(app);
   const multi = isMultiPlatformApp(app);
   const platforms = appPlatforms(app);
@@ -343,7 +427,7 @@ function renderApp(app, apps) {
     : `<dl class="release-facts">
         <div class="fact">
           <dt>${escapeHtml(t('details.factVersion'))}</dt>
-          <dd class="mono"><bdi dir="ltr">v${escapeHtml(app.version)}</bdi></dd>
+          <dd><bdi dir="ltr" class="mono">v${escapeHtml(app.version)}</bdi></dd>
         </div>
         <div class="fact">
           <dt>${escapeHtml(t('details.factUpdated'))}</dt>
@@ -404,6 +488,8 @@ function renderApp(app, apps) {
 
     ${contentSections}
 
+    ${gallerySection(app)}
+
     ${relatedSection(app, apps)}
   </article>`;
 
@@ -434,7 +520,11 @@ function renderNotFound() {
     </a>
   </section>`;
   root.setAttribute('aria-busy', 'false');
-  setDocumentMeta(t('details.notFoundTitle'), t('details.notFoundBody'));
+  setDocumentMeta(
+    t('details.notFoundTitle'),
+    t('details.notFoundBody'),
+    t('details.metaNotFoundTitle'),
+  );
 }
 
 function renderError(error) {
@@ -478,7 +568,7 @@ async function load() {
     state.status = 'ready';
     renderApp(app, apps);
   } catch (error) {
-    console.error('[Mohamed Software Hub] Failed to load release:', error);
+    console.error('[Madar] Failed to load release:', error);
     state.error = error;
     renderError(error);
   }
@@ -498,6 +588,19 @@ function handleLocaleChange() {
 
 root.addEventListener('click', (event) => {
   if (event.target.closest('[data-action="retry-load"]')) load();
+});
+
+root.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-gallery-index]');
+  if (trigger) {
+    openLightbox(Number(trigger.dataset.galleryIndex));
+    return;
+  }
+  if (event.target.closest('[data-lightbox-close]')) closeLightbox();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && lightboxOpen) closeLightbox();
 });
 
 initI18n();
