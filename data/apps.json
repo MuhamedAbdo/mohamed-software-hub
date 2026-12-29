@@ -81,7 +81,7 @@
       "description": "زاد — مواقيتك وقرآنك ومكتبتك الإسلامية في تطبيق واحد. تطبيق إسلامي شامل يجمع مواقيت الصلاة والأذان، والمصحف كاملًا مع التفسير، والحديث والفقه والأذكار والموسوعة الإسلامية، بواجهة عربية بالكامل، ومتاح لمنصتي Android وWindows.",
       "icon": "assets/icons/app-zaad.png",
       "demo": false,
-      "comingSoon": true,
+      "comingSoon": false,
       "localized": {
         "ar": {
           "name": "زاد",
@@ -245,7 +245,7 @@
           "fileSize": "221.1 MB",
           "sizeBytes": 231847500,
           "fileName": "app-release.apk",
-          "downloadUrl": "",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/zaad-v1.3.0/app-release.apk",
           "sha256": "b7c2d3b548da3bf7b07fcd2757d4cbaa1b4792aa7b62115fb3c24c4175c6e235"
         },
         {
@@ -255,7 +255,7 @@
           "fileSize": "164.3 MB",
           "sizeBytes": 172254280,
           "fileName": "Zaad_Windows_Setup_v1.0.0.exe",
-          "downloadUrl": "",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/zaad-v1.3.0/Zaad_Windows_Setup_v1.0.0.exe",
           "sha256": "ce3d1ddd3e736d63b6fe38a74e2a8dcb24141fc8ddb247a67e5188cdc0051598"
         }
       ]
