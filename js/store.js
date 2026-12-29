@@ -465,9 +465,13 @@ function normalizeCatalog(payload) {
     apps.push(app);
   });
 
-  apps.sort(
-    (a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.name.localeCompare(b.name, 'en'),
-  );
+  apps.sort((a, b) => {
+    // Zaad is always first
+    if (a.id === 'zaad' && b.id !== 'zaad') return -1;
+    if (b.id === 'zaad' && a.id !== 'zaad') return 1;
+    // Then sort by release date, then name
+    return b.releaseDate.localeCompare(a.releaseDate) || a.name.localeCompare(b.name, 'en');
+  });
 
   return {
     meta: {
