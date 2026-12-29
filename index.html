@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.homeTitle">Madar — Apps, Tools &amp; More | تطبيقات وأدوات وبرامج</title>
   <meta name="description" content="مدار (Madar) — تطبيقات وأدوات وبرامج لنظامي Android وWindows وأكثر. استعرض تفاصيل الإصدارات وأحجام الملفات وملاحظات التحديث وحالة الإتاحة، مع واجهة عربية وإنجليزية. بلا حسابات." data-i18n-attr="content:meta.homeDescription">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="5-Pna8Egz4QQDSfn17kt1Uj4S7Xb7PlpWxUgBEU-gIU" />
+  <link rel="canonical" href="https://mohamed-software-hub.pages.dev/">
   <meta name="theme-color" content="#050a16">
   <meta name="color-scheme" content="dark">
   <meta property="og:site_name" content="Madar — Apps, Tools &amp; More">
@@ -29,6 +32,23 @@
   <script src="js/locale-boot.js"></script>
   <link rel="stylesheet" href="css/styles.css">
   <script type="module" src="js/home.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Madar — Apps, Tools & More",
+    "alternateName": "مدار",
+    "url": "https://mohamed-software-hub.pages.dev/",
+    "description": "تطبيقات وأدوات وبرامج لنظامي Android وWindows وأكثر. استعرض تفاصيل الإصدارات وأحجام الملفات وملاحظات التحديث وحالة الإتاحة، مع واجهة عربية وإنجليزية. بلا حسابات.",
+    "inLanguage": ["ar", "en"],
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://mohamed-software-hub.pages.dev/#apps",
+      "query-input": "required name=search_term"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">تخطَّ إلى المحتوى الرئيسي</a>
@@ -81,11 +101,11 @@
           <dl class="hero-stats" aria-label="نظرة سريعة على الكتالوج" data-i18n-attr="aria-label:hero.statsLabel">
             <div class="stat">
               <dt data-i18n="hero.statApps">تطبيقات وأدوات</dt>
-              <dd id="stat-apps">—</dd>
+              <dd id="stat-apps">2</dd>
             </div>
             <div class="stat">
               <dt data-i18n="hero.statPlatforms">المنصات</dt>
-              <dd id="stat-platforms">—</dd>
+              <dd id="stat-platforms">2</dd>
             </div>
             <div class="stat">
               <dt data-i18n="hero.statAccounts">حسابات مطلوبة</dt>
@@ -134,6 +154,38 @@
           </div>
           <p class="section-lead" data-i18n="catalog.lead">ابحث بالاسم، وصفِّ حسب المنصة، وافتح أي عنصر لملاحظات الإصدار وتفاصيل الإتاحة.</p>
         </div>
+
+        <!-- Static content for SEO - visible to search engines without JavaScript -->
+        <noscript>
+          <div class="app-grid">
+            <article class="app-card">
+              <a href="app.html?id=cmd_ultimate_reference" class="app-card-link">
+                <div class="app-card-top">
+                  <img class="app-icon" src="assets/icons/app-cmd-ultimate.png" alt="" width="88" height="88" loading="lazy">
+                  <div class="app-badges">
+                    <span class="platform-badge platform-android">Android</span>
+                    <span class="platform-badge platform-windows">Windows</span>
+                  </div>
+                </div>
+                <h3 class="app-name" dir="auto">CMD Ultimate</h3>
+                <p class="app-desc" dir="auto">CMD Ultimate — تطبيق تعليمي عملي لإتقان أوامر سطر الأوامر (CMD) وPowerShell وGit من خلال التعلم التفاعلي. يجمع 194 أمرًا موزعة على 9 فئات، و6 مسارات عمل لـ Git، وبطاقات تعليمية، واختبارات تفاعلية، وأدلة عملية لحل مشكلات ويندوز، مع واجهة عربية وإنجليزية ووضعين فاتح وداكن. متاح لمنصتي Android وWindows.</p>
+              </a>
+            </article>
+            <article class="app-card">
+              <a href="app.html?id=zaad" class="app-card-link">
+                <div class="app-card-top">
+                  <img class="app-icon" src="assets/icons/app-zaad.png" alt="" width="88" height="88" loading="lazy">
+                  <div class="app-badges">
+                    <span class="platform-badge platform-android">Android</span>
+                    <span class="platform-badge platform-windows">Windows</span>
+                  </div>
+                </div>
+                <h3 class="app-name" dir="auto">زاد</h3>
+                <p class="app-desc" dir="auto">زاد — مواقيتك وقرآنك ومكتبتك الإسلامية في تطبيق واحد. تطبيق إسلامي شامل يجمع مواقيت الصلاة والأذان، والمصحف كاملًا مع التفسير، والحديث والفقه والأذكار والموسوعة الإسلامية، بواجهة عربية بالكامل، ومتاح لمنصتي Android وWindows.</p>
+              </a>
+            </article>
+          </div>
+        </noscript>
 
         <div class="catalog-toolbar">
           <div class="search-field" id="search-field">

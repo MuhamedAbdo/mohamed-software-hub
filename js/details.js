@@ -41,6 +41,59 @@ function setDocumentMeta(titleName, description, titleOverride = null) {
   if (twitterTitle) twitterTitle.setAttribute('content', title);
   const twitterDescription = document.querySelector('meta[name="twitter:description"]');
   if (twitterDescription && description) twitterDescription.setAttribute('content', description);
+  const canonical = document.getElementById('canonical-link');
+  if (canonical && state.app?.id) {
+    canonical.setAttribute('href', `https://mohamed-software-hub.pages.dev/app.html?id=${encodeURIComponent(state.app.id)}`);
+  }
+}
+
+function setSchemaJsonLd(app, content) {
+  const schemaScript = document.getElementById('schema-json-ld');
+  if (!schemaScript || !app) return;
+
+  const platforms = appPlatforms(app);
+  const operatingSystems = platforms.map((p) => {
+    const osMap = { android: 'Android', windows: 'Windows', linux: 'Linux' };
+    return osMap[p] || p;
+  });
+
+  const offers = [];
+  if (isMultiPlatformApp(app)) {
+    app.platforms.forEach((variant) => {
+      if (variant.downloadable && variant.downloadUrl) {
+        offers.push({
+          '@type': 'Offer',
+          'url': variant.downloadUrl,
+          'availability': app.comingSoon ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+          'price': '0',
+          'priceCurrency': 'USD'
+        });
+      }
+    });
+  } else if (app.downloadable && app.downloadUrl) {
+    offers.push({
+      '@type': 'Offer',
+      'url': app.downloadUrl,
+      'availability': app.comingSoon ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+      'price': '0',
+      'priceCurrency': 'USD'
+    });
+  }
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    'name': content.name,
+    'description': content.description,
+    'applicationCategory': 'UtilitiesApplication',
+    'operatingSystem': operatingSystems.join(', '),
+    'offers': offers.length > 0 ? offers : undefined,
+    'url': `https://mohamed-software-hub.pages.dev/app.html?id=${encodeURIComponent(app.id)}`,
+    'inLanguage': ['ar', 'en'],
+    'releaseNotes': app.changelog && app.changelog.length > 0 ? app.changelog.join('\n') : undefined
+  };
+
+  schemaScript.textContent = JSON.stringify(schema, null, 2);
 }
 
 function renderLoading() {
@@ -507,6 +560,7 @@ function renderApp(app, apps) {
         description: content.description,
       });
   setDocumentMeta(content.name, description);
+  setSchemaJsonLd(app, content);
 }
 
 function renderNotFound() {
@@ -525,6 +579,8 @@ function renderNotFound() {
     t('details.notFoundBody'),
     t('details.metaNotFoundTitle'),
   );
+  const schemaScript = document.getElementById('schema-json-ld');
+  if (schemaScript) schemaScript.textContent = '{}';
 }
 
 function renderError(error) {
@@ -545,6 +601,8 @@ function renderError(error) {
   </section>`;
   root.setAttribute('aria-busy', 'false');
   setDocumentMeta(t('details.errorTitle'), t('catalog.errorBody'));
+  const schemaScript = document.getElementById('schema-json-ld');
+  if (schemaScript) schemaScript.textContent = '{}';
 }
 
 async function load() {
