@@ -430,6 +430,35 @@
       ],
       "demo": true,
       "hidden": true
+    },
+    {
+      "id": "english_idioms",
+      "name": "English Idioms",
+      "description": "Learn more than 1,500 English idioms with Arabic meanings, explanations, and practical examples. Includes 16 categories, pronunciation, smart Arabic/English search, favorites, offline access, and AI-powered idiom generation.",
+      "icon": "assets/icons/english-idioms.png",
+      "demo": false,
+      "comingSoon": false,
+      "localized": {
+        "ar": {
+          "name": "English Idioms",
+          "description": "تطبيق تعليمي لتعلم أكثر من 1,500 تعبير اصطلاحي باللغة الإنجليزية، مع المعاني والشروحات العربية والأمثلة العملية المترجمة. يتضمن 16 تصنيفًا، والنطق، والبحث الذكي باللغتين، والمفضلة، والعمل دون اتصال، وتوليد تعابير بالذكاء الاصطناعي."
+        },
+        "en": {
+          "name": "English Idioms",
+          "description": "Learn more than 1,500 English idioms with Arabic meanings, explanations, and practical examples. Includes 16 categories, pronunciation, smart Arabic/English search, favorites, offline access, and AI-powered idiom generation."
+        }
+      },
+      "platforms": [
+        {
+          "platform": "android",
+          "version": "1.0.0",
+          "releaseDate": "2026-12-30",
+          "fileSize": "52.5 MB",
+          "sizeBytes": 54999913,
+          "fileName": "English_Idioms_Android_v1.0.0.apk",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/english-idioms-v1.0.0/English_Idioms_Android_v1.0.0.apk"
+        }
+      ]
     }
   ]
 }
