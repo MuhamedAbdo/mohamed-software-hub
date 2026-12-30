@@ -17,6 +17,7 @@ import {
   platformBadges,
   platformIcon,
   sampleBadge,
+  shareApp,
 } from './ui.js';
 
 const root = document.getElementById('detail-root');
@@ -529,6 +530,7 @@ function renderApp(app, apps) {
         </div>
 
         <h1 class="release-title" dir="auto">${escapeHtml(content.name)}</h1>
+        <button type="button" class="btn btn-quiet btn-share" data-share-id="${escapeHtml(app.id)}" aria-label="Share app">${ICONS.share}<span>Share</span></button>
         <p class="release-lead" dir="auto">${escapeHtml(content.description)}</p>
         ${content.dedication ? `<p class="release-dedication" dir="auto">${escapeHtml(content.dedication)}</p>` : ''}
         ${content.interfaceNote ? `<p class="release-interface-note" dir="auto">${escapeHtml(content.interfaceNote)}</p>` : ''}
@@ -646,6 +648,15 @@ function handleLocaleChange() {
 
 root.addEventListener('click', (event) => {
   if (event.target.closest('[data-action="retry-load"]')) load();
+});
+
+root.addEventListener('click', async (event) => {
+  const btn = event.target.closest('[data-share-id]');
+  if (!btn) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const app = state.apps.find((item) => item.id === btn.dataset.shareId) || state.app;
+  if (app) await shareApp(app);
 });
 
 root.addEventListener('click', (event) => {

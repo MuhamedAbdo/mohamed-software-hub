@@ -24,6 +24,7 @@ export const ICONS = {
   grid: svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
   bolt: svg('<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>'),
   shieldCheck: svg('<path d="M12 3 5 6v5.5c0 4.3 2.9 7.7 7 9.5 4.1-1.8 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.3 10"/>'),
+  share: svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7 15.4 6.3M8.6 13.3 15.4 17.7"/>'),
 };
 
 export function platformIcon(platform, extraClass = '') {
@@ -74,6 +75,24 @@ window.addEventListener('localechange', () => {
   if (!region || !region.classList.contains('is-visible')) return;
   region.textContent = t(toastState.key, toastState.vars);
 });
+
+export async function shareApp(app) {
+  const url = new URL(appUrl(app), window.location.href).href;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: getAppContent(app).name, url });
+      return;
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast('App link copied to clipboard');
+  } catch (error) {
+    showToast(url);
+  }
+}
 
 export function downloadControl(
   app,
@@ -193,6 +212,7 @@ export function appCard(app) {
     </dl>
     <div class="app-card-actions">
       ${cardDownloadControl(app, content.name)}
+      <button type="button" class="btn btn-quiet btn-share" data-share-id="${escapeHtml(app.id)}" aria-label="Share app">${ICONS.share}</button>
       <a class="btn btn-quiet" href="${escapeHtml(url)}" aria-label="${detailsAria}">
         <span>${escapeHtml(t('card.details'))}</span>${ICONS.arrowRight}
       </a>

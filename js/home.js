@@ -11,7 +11,7 @@ import {
   isMultiPlatformApp,
   loadCatalog,
 } from './store.js';
-import { ICONS, appCard, initDownloadFeedback, platformBadges } from './ui.js';
+import { ICONS, appCard, initDownloadFeedback, platformBadges, shareApp } from './ui.js';
 
 const state = {
   apps: [],
@@ -21,6 +21,15 @@ const state = {
   status: 'loading',
   error: null,
 };
+
+document.addEventListener('click', async (event) => {
+  const btn = event.target.closest('[data-share-id]');
+  if (!btn) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const app = state.apps.find((item) => item.id === btn.dataset.shareId);
+  if (app) await shareApp(app);
+});
 
 const els = {
   search: document.getElementById('app-search'),
