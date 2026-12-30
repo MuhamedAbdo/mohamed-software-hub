@@ -52,6 +52,7 @@
           }
         }
       },
+      "gallery": [],
       "platforms": [
         {
           "platform": "android",
@@ -448,6 +449,7 @@
           "description": "Learn more than 1,500 English idioms with Arabic meanings, explanations, and practical examples. Includes 16 categories, pronunciation, smart Arabic/English search, favorites, offline access, and AI-powered idiom generation."
         }
       },
+      "gallery": [],
       "platforms": [
         {
           "platform": "android",

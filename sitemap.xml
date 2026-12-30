@@ -7,13 +7,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mohamed-software-hub.pages.dev/app.html?id=cmd_ultimate_reference</loc>
+    <loc>https://mohamed-software-hub.pages.dev/app?id=cmd_ultimate_reference</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mohamed-software-hub.pages.dev/app.html?id=zaad</loc>
+    <loc>https://mohamed-software-hub.pages.dev/app?id=zaad</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-software-hub.pages.dev/app?id=english_idioms</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

@@ -44,7 +44,7 @@ function setDocumentMeta(titleName, description, titleOverride = null) {
   if (twitterDescription && description) twitterDescription.setAttribute('content', description);
   const canonical = document.getElementById('canonical-link');
   if (canonical && state.app?.id) {
-    canonical.setAttribute('href', `https://mohamed-software-hub.pages.dev/app.html?id=${encodeURIComponent(state.app.id)}`);
+    canonical.setAttribute('href', `https://mohamed-software-hub.pages.dev/app?id=${encodeURIComponent(state.app.id)}`);
   }
 }
 
@@ -89,7 +89,7 @@ function setSchemaJsonLd(app, content) {
     'applicationCategory': 'UtilitiesApplication',
     'operatingSystem': operatingSystems.join(', '),
     'offers': offers.length > 0 ? offers : undefined,
-    'url': `https://mohamed-software-hub.pages.dev/app.html?id=${encodeURIComponent(app.id)}`,
+    'url': `https://mohamed-software-hub.pages.dev/app?id=${encodeURIComponent(app.id)}`,
     'inLanguage': ['ar', 'en'],
     'releaseNotes': app.changelog && app.changelog.length > 0 ? app.changelog.join('\n') : undefined
   };

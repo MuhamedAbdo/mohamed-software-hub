@@ -11,7 +11,7 @@ export const PLATFORM_ICONS = {
 const ID_PATTERN = /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const ICON_PATTERN = /^assets\/icons\/[A-Za-z0-9][A-Za-z0-9/_-]*\.(?:svg|png|webp|jpe?g)$/i;
-const GALLERY_SRC_PATTERN = /^assets\/screenshots\/[A-Za-z0-9-]+\/[A-Za-z0-9-]+\.(?:png|webp|jpe?g)$/i;
+const GALLERY_SRC_PATTERN = /^assets\/screenshots\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.(?:png|webp|jpe?g)$/i;
 const RELEASE_ASSET_PATH = /^\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/([^/]+)$/;
 const REQUIRED_TEXT_FIELDS = [
   'id',
@@ -562,5 +562,5 @@ export function escapeHtml(value) {
 }
 
 export function appUrl(app, locale = getLocale()) {
-  return withLocale(`app.html?id=${encodeURIComponent(app.id)}`, locale);
+  return withLocale(`app?id=${encodeURIComponent(app.id)}`, locale);
 }
