@@ -172,6 +172,12 @@ function platformDownloadOption(app, variant, content) {
 
 function multiDownloadPanel(app) {
   const content = getAppContent(app);
+  if (app.platforms.length === 1) {
+    const variant = app.platforms[0];
+    return `<aside class="download-card is-multi" id="downloads" aria-labelledby="download-title">
+      ${platformDownloadOption(app, variant, content)}
+    </aside>`;
+  }
   const comingSoon = app.comingSoon === true;
   const anyDownloadable = !comingSoon && app.platforms.some((variant) => variant.downloadable);
   const selected = state.selectedPlatform;
@@ -381,7 +387,7 @@ function relatedSection(app, apps) {
         <span>${escapeHtml(t('details.viewAll'))}</span>${ICONS.arrowRight}
       </a>
     </div>
-    <div class="app-grid related-grid">${related.map(appCard).join('')}</div>
+    <div class="app-grid related-grid">${related.map((item) => appCard(item)).join('')}</div>
   </section>`;
 }
 

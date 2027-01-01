@@ -181,7 +181,7 @@ function renderCatalog() {
       action: `<button type="button" class="btn btn-primary" data-action="reset-filters">${ICONS.close}<span>${escapeHtml(t('catalog.emptyAction'))}</span></button>`,
     });
   } else {
-    els.region.innerHTML = `<div class="app-grid">${visible.map(appCard).join('')}</div>`;
+    els.region.innerHTML = `<div class="app-grid">${visible.map((app) => appCard(app, state.platform)).join('')}</div>`;
   }
 
   els.region.setAttribute('aria-busy', 'false');

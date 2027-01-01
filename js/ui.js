@@ -136,9 +136,15 @@ export function initDownloadFeedback() {
   });
 }
 
-function cardVersionMarkup(app) {
+function cardVersionMarkup(app, selectedPlatform = 'all') {
   if (!isMultiPlatformApp(app)) {
     return `<dd><bdi dir="ltr" class="mono">v${escapeHtml(app.version)}</bdi></dd>`;
+  }
+  if (selectedPlatform !== 'all') {
+    const variant = app.platforms.find((item) => item.platform === selectedPlatform);
+    return variant
+      ? `<dd><bdi dir="ltr" class="mono">v${escapeHtml(variant.version)}</bdi></dd>`
+      : '<dd><bdi dir="ltr" class="mono">—</bdi></dd>';
   }
   if (app.platforms.length === 1) {
     return `<dd><bdi dir="ltr" class="mono">v${escapeHtml(app.platforms[0].version)}</bdi></dd>`;
@@ -146,7 +152,22 @@ function cardVersionMarkup(app) {
   return `<dd class="multi-versions" data-card-platform-version><bdi dir="ltr" class="mono">—</bdi></dd>`;
 }
 
-function cardDownloadControl(app, name) {
+function cardDownloadControl(app, name, selectedPlatform = 'all') {
+  if (selectedPlatform !== 'all') {
+    const variant = appPlatforms(app).includes(selectedPlatform)
+      ? (app.platforms?.find((item) => item.platform === selectedPlatform) ?? app)
+      : null;
+    if (!variant) return '';
+    if (app.comingSoon) {
+      return downloadControl(
+        { ...variant, name, comingSoon: true },
+        { unavailableTitle: t('card.comingSoonTitle', { name }) },
+      );
+    }
+    if (app.demo) return downloadControl({ ...variant, name, demo: true }, { label: t('card.download') });
+    return downloadControl({ ...variant, name }, { label: t('card.download') });
+  }
+
   if (!isMultiPlatformApp(app)) {
     if (app.comingSoon) {
       return downloadControl(
@@ -257,12 +278,20 @@ export function initPlatformSelection() {
   });
 }
 
-export function appCard(app) {
+export function appCard(app, selectedPlatform = 'all') {
   const content = getAppContent(app);
   const multi = isMultiPlatformApp(app);
   const platforms = appPlatforms(app);
   const url = appUrl(app);
-  const dateLabel = formatDate(app.releaseDate);
+  const selectedVariant =
+    selectedPlatform !== 'all'
+      ? (app.platforms?.find((variant) => variant.platform === selectedPlatform)
+        ?? (app.platform === selectedPlatform ? app : null))
+      : null;
+  const dateLabel = formatDate(selectedVariant?.releaseDate ?? app.releaseDate);
+  const fileSize = selectedVariant?.fileSize ?? app.fileSize;
+  const fileName = selectedVariant?.fileName ?? app.fileName;
+  const dynamicMeta = selectedPlatform !== 'all' && selectedVariant;
   const detailsAria = escapeHtml(t('card.detailsAria', { name: content.name }));
 
   return `<article class="app-card${multi ? ' is-multi' : ''}" data-platform="${escapeHtml(platforms.join(' '))}">
@@ -282,23 +311,23 @@ export function appCard(app) {
     <dl class="app-meta">
       <div class="app-meta-item app-meta-versions">
         <dt>${escapeHtml(t('card.version'))}</dt>
-        ${cardVersionMarkup(app)}
+        ${cardVersionMarkup(app, selectedPlatform)}
       </div>
       <div class="app-meta-item">
         <dt>${escapeHtml(t('card.updated'))}</dt>
-        <dd><time datetime="${escapeHtml(app.releaseDate)}" ${multi && app.platforms.length > 1 ? 'data-card-platform-release' : ''}>${escapeHtml(multi && app.platforms.length > 1 ? '—' : dateLabel)}</time></dd>
+        <dd><time datetime="${escapeHtml(selectedVariant?.releaseDate ?? app.releaseDate)}" ${dynamicMeta ? 'data-card-platform-release' : ''}>${escapeHtml(selectedVariant ? dateLabel : (multi && app.platforms.length > 1 ? '—' : dateLabel))}</time></dd>
       </div>
       <div class="app-meta-item">
         <dt>${escapeHtml(t('card.size'))}</dt>
-        <dd><bdi dir="ltr" ${multi && app.platforms.length > 1 ? 'data-card-platform-size' : ''}>${escapeHtml(multi && app.platforms.length > 1 ? '—' : app.fileSize)}</bdi></dd>
+        <dd><bdi dir="ltr" ${dynamicMeta ? 'data-card-platform-size' : ''}>${escapeHtml(selectedVariant ? fileSize : (multi && app.platforms.length > 1 ? '—' : app.fileSize))}</bdi></dd>
       </div>
-      <div class="app-meta-item app-meta-file" data-card-platform-file ${multi ? 'hidden' : 'hidden'}>
+      <div class="app-meta-item app-meta-file" data-card-platform-file ${dynamicMeta ? '' : 'hidden'}>
         <dt>${escapeHtml(t('details.file'))}</dt>
-        <dd><bdi dir="ltr" data-card-file-name>${escapeHtml(multi ? '' : app.fileName)}</bdi></dd>
+        <dd><bdi dir="ltr" data-card-file-name>${escapeHtml(dynamicMeta ? fileName : '')}</bdi></dd>
       </div>
     </dl>
     <div class="app-card-actions">
-      ${cardDownloadControl(app, content.name)}
+      ${cardDownloadControl(app, content.name, selectedPlatform)}
       <button type="button" class="btn btn-quiet btn-share" data-share-id="${escapeHtml(app.id)}" aria-label="${escapeHtml(t('card.shareAria', { name: content.name }))}">${ICONS.share}</button>
       <a class="btn btn-quiet" href="${escapeHtml(url)}" aria-label="${detailsAria}">
         <span>${escapeHtml(t('card.details'))}</span>${ICONS.arrowRight}
