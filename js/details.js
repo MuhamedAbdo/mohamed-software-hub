@@ -27,6 +27,7 @@ const state = {
   apps: [],
   app: null,
   error: null,
+  selectedPlatform: null,
 };
 
 function setDocumentMeta(titleName, description, titleOverride = null) {
@@ -173,6 +174,10 @@ function multiDownloadPanel(app) {
   const content = getAppContent(app);
   const comingSoon = app.comingSoon === true;
   const anyDownloadable = !comingSoon && app.platforms.some((variant) => variant.downloadable);
+  const selected = state.selectedPlatform;
+  const platformOptions = app.platforms
+    .map((variant) => `<option value="${escapeHtml(variant.platform)}"${selected === variant.platform ? ' selected' : ''}>${escapeHtml(t(`platform.${variant.platform}`))}</option>`)
+    .join('');
 
   return `<aside class="download-card is-multi${comingSoon ? ' is-coming-soon' : ''}" id="downloads" aria-labelledby="download-title">
     <div class="download-card-head">
@@ -180,13 +185,19 @@ function multiDownloadPanel(app) {
         <p class="download-eyebrow">${ICONS.cloudDownload}<span id="download-title">${escapeHtml(t('details.downloadTitleMulti'))}</span></p>
         <p class="download-sub">${escapeHtml(t(comingSoon ? 'details.downloadSubtitleComingSoon' : 'details.downloadSubtitleMulti'))}</p>
       </div>
+      <select class="platform-select detail-platform-select" data-detail-platform-select aria-label="${escapeHtml(t('card.choosePlatformAria', { name: content.name }))}">
+        <option value=""${!selected ? ' selected' : ''}>${escapeHtml(t('card.choosePlatform'))}</option>
+        ${platformOptions}
+      </select>
     </div>
     ${comingSoon ? `<div class="download-callout is-coming-soon">
         <strong>${escapeHtml(t('details.comingSoonTitle'))}</strong>
         <p>${escapeHtml(t('details.comingSoonBody', { name: content.name }))}</p>
       </div>` : ''}
     <div class="download-options">
-      ${app.platforms.map((variant) => platformDownloadOption(app, variant, content)).join('')}
+      ${app.platforms.map((variant) => platformDownloadOption(app, variant, content)).map((markup, index) =>
+        selected === app.platforms[index].platform ? markup : markup.replace('<section ', '<section hidden ').replace(' data-platform=', ' data-platform='),
+      ).join('')}
     </div>
     ${anyDownloadable ? `<p class="download-note">${ICONS.shieldCheck}<span>${escapeHtml(t('details.directNote'))}</span></p>` : ''}
   </aside>`;
@@ -530,7 +541,7 @@ function renderApp(app, apps) {
         </div>
 
         <h1 class="release-title" dir="auto">${escapeHtml(content.name)}</h1>
-        <button type="button" class="btn btn-quiet btn-share" data-share-id="${escapeHtml(app.id)}" aria-label="Share app">${ICONS.share}<span>Share</span></button>
+        <button type="button" class="btn btn-quiet btn-share" data-share-id="${escapeHtml(app.id)}" aria-label="${escapeHtml(t('card.shareAria', { name: content.name }))}">${ICONS.share}<span>${escapeHtml(t('card.share'))}</span></button>
         <p class="release-lead" dir="auto">${escapeHtml(content.description)}</p>
         ${content.dedication ? `<p class="release-dedication" dir="auto">${escapeHtml(content.dedication)}</p>` : ''}
         ${content.interfaceNote ? `<p class="release-interface-note" dir="auto">${escapeHtml(content.interfaceNote)}</p>` : ''}
@@ -656,7 +667,20 @@ root.addEventListener('click', async (event) => {
   event.preventDefault();
   event.stopPropagation();
   const app = state.apps.find((item) => item.id === btn.dataset.shareId) || state.app;
-  if (app) await shareApp(app);
+  if (app) {
+    const url = new URL(window.location.href);
+    url.hash = '';
+    await shareApp(app, url.href);
+  }
+});
+
+root.addEventListener('change', (event) => {
+  const select = event.target.closest('[data-detail-platform-select]');
+  if (!select) return;
+  state.selectedPlatform = select.value || null;
+  root.querySelectorAll('.platform-download[data-platform]').forEach((section) => {
+    section.hidden = state.selectedPlatform !== section.dataset.platform;
+  });
 });
 
 root.addEventListener('click', (event) => {

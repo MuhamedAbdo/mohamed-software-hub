@@ -1470,6 +1470,44 @@ html:not([data-locale]) .lang-btn[data-set-locale="ar"] {
   height: 16px;
 }
 
+.multi-download-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.platform-select {
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.72rem 2.1rem 0.72rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.detail-platform-select {
+  min-width: 180px;
+  max-width: 220px;
+}
+
+[dir="rtl"] .platform-select {
+  padding-right: 0.9rem;
+  padding-left: 2.1rem;
+}
+
+.app-card.is-multi .app-meta {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.app-card.is-multi .app-meta-file {
+  grid-column: 1 / -1;
+}
+
 /* Empty, error, loading states --------------------------------------------- */
 
 .state-panel {

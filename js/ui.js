@@ -76,8 +76,10 @@ window.addEventListener('localechange', () => {
   region.textContent = t(toastState.key, toastState.vars);
 });
 
-export async function shareApp(app) {
-  const url = new URL(appUrl(app), window.location.href).href;
+export async function shareApp(app, urlOverride = null) {
+  const url = urlOverride
+    ? new URL(urlOverride, window.location.href).href
+    : new URL(appUrl(app), window.location.href).href;
   if (navigator.share) {
     try {
       await navigator.share({ title: getAppContent(app).name, url });
@@ -87,8 +89,12 @@ export async function shareApp(app) {
     }
   }
   try {
-    await navigator.clipboard.writeText(url);
-    showToast('App link copied to clipboard');
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+      showToast(t('toast.linkCopied'), { key: 'toast.linkCopied' });
+    } else {
+      showToast(url);
+    }
   } catch (error) {
     showToast(url);
   }
@@ -134,44 +140,121 @@ function cardVersionMarkup(app) {
   if (!isMultiPlatformApp(app)) {
     return `<dd><bdi dir="ltr" class="mono">v${escapeHtml(app.version)}</bdi></dd>`;
   }
-  const lines = app.platforms
-    .map(
-      (variant) =>
-        `<span class="version-line"><span dir="auto">${escapeHtml(t(`platform.${variant.platform}`))}</span> <bdi dir="ltr" class="mono">v${escapeHtml(variant.version)}</bdi></span>`,
-    )
-    .join('<span class="version-sep" aria-hidden="true">·</span>');
-  return `<dd class="multi-versions">${lines}</dd>`;
+  if (app.platforms.length === 1) {
+    return `<dd><bdi dir="ltr" class="mono">v${escapeHtml(app.platforms[0].version)}</bdi></dd>`;
+  }
+  return `<dd class="multi-versions" data-card-platform-version><bdi dir="ltr" class="mono">—</bdi></dd>`;
 }
 
 function cardDownloadControl(app, name) {
-  if (app.comingSoon) {
-    return downloadControl(
-      { ...app, name },
-      { unavailableTitle: t('card.comingSoonTitle', { name }) },
-    );
+  if (!isMultiPlatformApp(app)) {
+    if (app.comingSoon) {
+      return downloadControl(
+        { ...app, name },
+        { unavailableTitle: t('card.comingSoonTitle', { name }) },
+      );
+    }
+    return downloadControl(app);
   }
 
-  if (!isMultiPlatformApp(app)) return downloadControl(app);
-  if (app.demo) return downloadControl(app);
+  if (app.platforms.length === 1) {
+    const variant = app.platforms[0];
+    if (app.comingSoon) {
+      return downloadControl(
+        { ...variant, name, comingSoon: true },
+        { unavailableTitle: t('card.comingSoonTitle', { name }) },
+      );
+    }
+    if (app.demo) return downloadControl({ ...variant, name });
+    return downloadControl({ ...variant, name });
+  }
 
-  const downloadable = app.platforms.filter((variant) => variant.downloadable);
-  if (!downloadable.length) {
-    return downloadControl(
-      { ...app, demo: false, downloadable: false },
-      { unavailableTitle: t('card.unavailablePendingTitle') },
-    );
+  if (app.platforms.length > 1) {
+    const downloadable = app.platforms.filter((variant) => variant.downloadable);
+    if (downloadable.length === 1 && !app.demo && !app.comingSoon) {
+      const variant = downloadable[0];
+      return downloadControl(variant, {
+        ariaLabel: t('card.downloadAria', {
+          name,
+          version: variant.version,
+          platform: t(`platform.${variant.platform}`),
+        }),
+      });
+    }
   }
-  if (downloadable.length === 1) {
-    const variant = downloadable[0];
-    return downloadControl(variant, {
-      ariaLabel: t('card.downloadAria', {
-        name,
-        version: variant.version,
-        platform: t(`platform.${variant.platform}`),
-      }),
-    });
-  }
-  return `<a class="btn btn-primary btn-download" href="${escapeHtml(`${appUrl(app)}#downloads`)}" aria-label="${escapeHtml(t('card.choosePlatformAria', { name }))}">${ICONS.download}<span>${escapeHtml(t('card.choosePlatform'))}</span></a>`;
+  const options = app.platforms
+    .map((variant) => {
+      const variantJson = escapeHtml(JSON.stringify(variant));
+      return `<option value="${escapeHtml(variant.platform)}" data-variant="${variantJson}">${escapeHtml(t(`platform.${variant.platform}`))}</option>`;
+    })
+    .join('');
+  return `<div class="multi-download-control" data-multi-download>
+    <select class="platform-select" data-card-platform-select aria-label="${escapeHtml(t('card.choosePlatformAria', { name }))}">
+      <option value="">${escapeHtml(t('card.choosePlatform'))}</option>
+      ${options}
+    </select>
+    <span data-card-download-slot>
+      <button type="button" class="btn btn-primary btn-download" disabled aria-disabled="true">${ICONS.download}<span>${escapeHtml(t('card.choosePlatform'))}</span></button>
+    </span>
+  </div>`;
+}
+
+export function initPlatformSelection() {
+  document.addEventListener('change', (event) => {
+    const select = event.target.closest('[data-card-platform-select]');
+    if (!select) return;
+    const card = select.closest('.app-card');
+    if (!card) return;
+
+    const option = select.options[select.selectedIndex];
+    const appName = card.querySelector('.app-name')?.textContent?.trim() ?? '';
+    const slot = card.querySelector('[data-card-download-slot]');
+    const version = card.querySelector('[data-card-platform-version]');
+    const size = card.querySelector('[data-card-platform-size]');
+    const fileName = card.querySelector('[data-card-platform-file]');
+
+    if (!option?.value) {
+      if (slot) slot.innerHTML = `<button type="button" class="btn btn-primary btn-download" disabled aria-disabled="true">${ICONS.download}<span>${escapeHtml(t('card.choosePlatform'))}</span></button>`;
+      if (version) version.innerHTML = '<bdi dir="ltr" class="mono">—</bdi>';
+      if (size) size.textContent = '—';
+      const release = card.querySelector('[data-card-platform-release]');
+      if (release) {
+        release.removeAttribute('datetime');
+        release.textContent = '—';
+      }
+      if (fileName) fileName.hidden = true;
+      return;
+    }
+
+    let variant;
+    try {
+      variant = JSON.parse(option.dataset.variant || '{}');
+    } catch {
+      return;
+    }
+    const platformLabel = t(`platform.${variant.platform}`);
+    if (slot) {
+      slot.innerHTML = downloadControl({ ...variant, name: appName }, {
+        label: platformLabel,
+        ariaLabel: t('card.downloadAria', {
+          name: appName,
+          version: variant.version,
+          platform: platformLabel,
+        }),
+      });
+    }
+    if (version) version.innerHTML = `<bdi dir="ltr" class="mono">v${escapeHtml(variant.version)}</bdi>`;
+    if (size) size.textContent = variant.fileSize;
+    const release = card.querySelector('[data-card-platform-release]');
+    if (release) {
+      release.setAttribute('datetime', variant.releaseDate);
+      release.textContent = formatDate(variant.releaseDate);
+    }
+    if (fileName) {
+      fileName.hidden = false;
+      fileName.querySelector('[data-card-file-name]').textContent = variant.fileName;
+    }
+  });
 }
 
 export function appCard(app) {
@@ -203,16 +286,20 @@ export function appCard(app) {
       </div>
       <div class="app-meta-item">
         <dt>${escapeHtml(t('card.updated'))}</dt>
-        <dd><time datetime="${escapeHtml(app.releaseDate)}">${escapeHtml(dateLabel)}</time></dd>
+        <dd><time datetime="${escapeHtml(app.releaseDate)}" ${multi && app.platforms.length > 1 ? 'data-card-platform-release' : ''}>${escapeHtml(multi && app.platforms.length > 1 ? '—' : dateLabel)}</time></dd>
       </div>
       <div class="app-meta-item">
         <dt>${escapeHtml(t('card.size'))}</dt>
-        <dd><bdi dir="ltr">${escapeHtml(app.fileSize)}</bdi></dd>
+        <dd><bdi dir="ltr" ${multi && app.platforms.length > 1 ? 'data-card-platform-size' : ''}>${escapeHtml(multi && app.platforms.length > 1 ? '—' : app.fileSize)}</bdi></dd>
+      </div>
+      <div class="app-meta-item app-meta-file" data-card-platform-file ${multi ? 'hidden' : 'hidden'}>
+        <dt>${escapeHtml(t('details.file'))}</dt>
+        <dd><bdi dir="ltr" data-card-file-name>${escapeHtml(multi ? '' : app.fileName)}</bdi></dd>
       </div>
     </dl>
     <div class="app-card-actions">
       ${cardDownloadControl(app, content.name)}
-      <button type="button" class="btn btn-quiet btn-share" data-share-id="${escapeHtml(app.id)}" aria-label="Share app">${ICONS.share}</button>
+      <button type="button" class="btn btn-quiet btn-share" data-share-id="${escapeHtml(app.id)}" aria-label="${escapeHtml(t('card.shareAria', { name: content.name }))}">${ICONS.share}</button>
       <a class="btn btn-quiet" href="${escapeHtml(url)}" aria-label="${detailsAria}">
         <span>${escapeHtml(t('card.details'))}</span>${ICONS.arrowRight}
       </a>

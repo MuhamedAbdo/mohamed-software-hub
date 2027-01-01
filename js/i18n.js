@@ -106,6 +106,8 @@ const messages = {
     'card.unavailablePendingTitle': 'لم تُضف روابط التنزيل لهذه المنصات بعد.',
     'card.choosePlatform': 'اختر المنصة',
     'card.choosePlatformAria': 'اختيار منصة تنزيل {name}',
+    'card.share': 'مشاركة',
+    'card.shareAria': 'مشاركة {name}',
     'card.comingSoon': 'قريبًا',
     'card.comingSoonNote':
       '{name} قيد التجهيز النهائي، وسيُتاح للتنزيل قريبًا بإذن الله.',
@@ -197,6 +199,7 @@ const messages = {
 
     'toast.demoDownload':
       'عنصر تجريبي — لا يوجد ملف مرفق بعد. أضف رابط GitHub Releases في \u2066data/apps.json\u2069 لتفعيل هذا التنزيل.',
+    'toast.linkCopied': 'تم نسخ رابط التطبيق.',
   },
   en: {
     'meta.homeTitle': 'Madar — Apps, Tools & More',
@@ -294,6 +297,8 @@ const messages = {
     'card.unavailablePendingTitle': 'Download links for these platforms have not been added yet.',
     'card.choosePlatform': 'Choose platform',
     'card.choosePlatformAria': 'Choose a download platform for {name}',
+    'card.share': 'Share',
+    'card.shareAria': 'Share {name}',
     'card.comingSoon': 'Coming soon',
     'card.comingSoonNote':
       '{name} is being finalized and will be available for download soon.',
@@ -385,6 +390,7 @@ const messages = {
 
     'toast.demoDownload':
       'Sample listing — no file is attached yet. Add your GitHub Releases URL in data/apps.json to enable this download.',
+    'toast.linkCopied': 'App link copied to clipboard.',
   },
 };
 

@@ -11,7 +11,7 @@ import {
   isMultiPlatformApp,
   loadCatalog,
 } from './store.js';
-import { ICONS, appCard, initDownloadFeedback, platformBadges, shareApp } from './ui.js';
+import { ICONS, appCard, initDownloadFeedback, initPlatformSelection, platformBadges, shareApp } from './ui.js';
 
 const state = {
   apps: [],
@@ -326,6 +326,7 @@ function bindEvents() {
 }
 
 initI18n();
+initPlatformSelection();
 initDownloadFeedback();
 bindEvents();
 window.addEventListener('localechange', handleLocaleChange);
