@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": 2,
-    "catalogUpdatedAt": "2026-12-29",
+    "catalogUpdatedAt": "2027-01-01",
     "demo": true
   },
   "apps": [
@@ -258,6 +258,77 @@
           "fileName": "Zaad_Windows_Setup_v1.0.0.exe",
           "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/zaad-v1.3.0/Zaad_Windows_Setup_v1.0.0.exe",
           "sha256": "ce3d1ddd3e736d63b6fe38a74e2a8dcb24141fc8ddb247a67e5188cdc0051598"
+        }
+      ]
+    },
+    {
+      "id": "veyra",
+      "name": "Veyra",
+      "description": "Veyra هو مشغل وسائط محلي لنظامي Android وWindows، يوفر تجربة سلسة لتشغيل ملفات الفيديو والصوت، مع إمكانية استعادة جلسات التشغيل السابقة ومجموعة من أدوات التحكم المريحة.",
+      "icon": "assets/icons/app-veyra.png",
+      "demo": false,
+      "comingSoon": false,
+      "localized": {
+        "ar": {
+          "name": "Veyra",
+          "description": "Veyra هو مشغل وسائط محلي لنظامي Android وWindows، يوفر تجربة سلسة لتشغيل ملفات الفيديو والصوت، مع إمكانية استعادة جلسات التشغيل السابقة ومجموعة من أدوات التحكم المريحة.",
+          "interfaceNote": "حزمة Android هي com.muhamed.veyra.",
+          "highlights": [
+            "تشغيل ملفات الفيديو والصوت المحلية.",
+            "استعادة جلسات التشغيل السابقة.",
+            "استئناف التشغيل من مكان توقفه.",
+            "تشغيل الصوت في الخلفية على Android.",
+            "منع تشغيل نسخ متعددة من التطبيق على Windows.",
+            "ربط ملفات الوسائط مع التطبيق على Windows.",
+            "إمكانية فتح ملفات الوسائط من Windows عبر خيار فتح باستخدام.",
+            "دعم Wi-Fi Direct."
+          ],
+          "platforms": {
+            "android": "مشغل وسائط محلي يدعم تشغيل الفيديو والصوت. الإصدار 1.0.0، والحزمة com.muhamed.veyra، مع تشغيل الصوت في الخلفية.",
+            "windows": "مشغل وسائط محلي لنظام Windows 64-bit، الإصدار 1.0.0، مع سلوك نسخة واحدة، وربط ملفات الوسائط، ودعم فتح الملفات عبر Open With."
+          }
+        },
+        "en": {
+          "name": "Veyra",
+          "description": "Veyra is a cross-platform local media player for Android and Windows. It offers smooth video and audio playback, playback session restoration, and a convenient media experience across desktop and mobile devices.",
+          "interfaceNote": "The Android package name is com.muhamed.veyra.",
+          "highlights": [
+            "Local video and audio playback.",
+            "Playback session restoration.",
+            "Resume playback functionality.",
+            "Android background audio playback.",
+            "Windows single-instance behavior.",
+            "Windows media file associations.",
+            "Support for opening media files through Windows Open With.",
+            "Wi-Fi Direct functionality."
+          ],
+          "platforms": {
+            "android": "A local media player for video and audio playback. Version 1.0.0, package com.muhamed.veyra, with background audio playback.",
+            "windows": "A 64-bit Windows local media player, version 1.0.0, with single-instance behavior, media file associations, and support for opening files through Windows Open With."
+          }
+        }
+      },
+      "gallery": [],
+      "platforms": [
+        {
+          "platform": "android",
+          "version": "1.0.0",
+          "releaseDate": "2027-01-01",
+          "fileSize": "105.9 MB",
+          "sizeBytes": 111032977,
+          "fileName": "Veyra_Android_v1.0.0.apk",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/veyra-v1.0.0/Veyra_Android_v1.0.0.apk",
+          "sha256": "C3BDF69E06994A7BD0C53CC06A8AC8BE607B27A3B14744F593906DCEDFC2C553"
+        },
+        {
+          "platform": "windows",
+          "version": "1.0.0",
+          "releaseDate": "2027-01-01",
+          "fileSize": "28.0 MB",
+          "sizeBytes": 29384904,
+          "fileName": "Veyra_Setup_1.0.0.exe",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/veyra-v1.0.0/Veyra_Setup_1.0.0.exe",
+          "sha256": "3C42B182BDE42208CE98B2B8417E134676CA30E194CFE4CE198F09FFE36E391E"
         }
       ]
     },
