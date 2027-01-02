@@ -2406,6 +2406,122 @@ html:not([data-locale]) .lang-btn[data-set-locale="ar"] {
   line-height: 1.4;
 }
 
+.archive-releases {
+  display: grid;
+  gap: 16px;
+}
+
+.archive-release {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.024);
+}
+
+.archive-release-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-release-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.archive-release-date {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.archive-platform-versions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.archive-platform-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-soft);
+  font-size: 0.76rem;
+}
+
+.archive-platform-version .mono {
+  color: var(--accent);
+}
+
+.archive-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  padding: 18px;
+}
+
+.archive-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.archive-file-info {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.archive-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--platform-color);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.archive-platform .platform-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.archive-file-name {
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.archive-file-size {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.archive-download {
+  min-height: 42px;
+  padding-inline: 14px;
+  white-space: nowrap;
+}
+
 /* Related apps ------------------------------------------------------------- */
 
 .related-head {
@@ -2992,6 +3108,22 @@ html[lang="ar"] .toast-region {
 
   .release-notes {
     border-radius: 20px;
+  }
+
+  .archive-release-head {
+    align-items: flex-start;
+  }
+
+  .archive-platform-versions {
+    justify-content: flex-start;
+  }
+
+  .archive-file {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-download {
+    width: 100%;
   }
 
   .app-card {

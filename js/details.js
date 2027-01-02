@@ -7,6 +7,7 @@ import {
   getAppById,
   getAppContent,
   isMultiPlatformApp,
+  isDirectReleaseUrl,
   loadCatalog,
 } from './store.js';
 import {
@@ -26,6 +27,7 @@ const state = {
   status: 'loading',
   apps: [],
   app: null,
+  archive: null,
   error: null,
   selectedPlatform: null,
 };
@@ -361,6 +363,160 @@ function multiContentSections(app, content) {
   return sections.join('');
 }
 
+async function loadReleaseArchive() {
+  try {
+    const response = await fetch('data/releases.json', { headers: { Accept: 'application/json' } });
+    if (!response.ok) return null;
+    const payload = await response.json();
+    if (!payload || !Array.isArray(payload.apps)) return null;
+    return payload;
+  } catch (error) {
+    console.warn('[Madar] Previous releases could not be loaded:', error);
+    return null;
+  }
+}
+
+function isCurrentArchiveRelease(app, release) {
+  if (!release || typeof release !== 'object') return true;
+
+  const currentVersions = new Set();
+  if (isMultiPlatformApp(app)) {
+    app.platforms.forEach((variant) => {
+      if (variant.version) currentVersions.add(String(variant.version).replace(/^v(?=\d)/i, ''));
+    });
+  } else if (app.version) {
+    currentVersions.add(String(app.version).replace(/^v(?=\d)/i, ''));
+  }
+
+  const platformVersions = release.platformVersions;
+  if (
+    typeof platformVersions === 'object' &&
+    platformVersions !== null &&
+    !Array.isArray(platformVersions)
+  ) {
+    const archivedVersions = Object.values(platformVersions)
+      .filter((version) => typeof version === 'string')
+      .map((version) => version.replace(/^v(?=\d)/i, ''));
+    if (
+      release.releaseDate === app.releaseDate &&
+      archivedVersions.length &&
+      archivedVersions.every((version) => currentVersions.has(version))
+    ) return true;
+  }
+
+  if (
+    typeof release.name === 'string' &&
+    release.releaseDate === app.releaseDate
+  ) {
+    return [...currentVersions].some((version) =>
+      release.name.toLowerCase().includes(`v${version.toLowerCase()}`) ||
+      release.name.includes(` ${version}`)
+    );
+  }
+
+  return false;
+}
+
+function releaseArchiveSection(app, archive) {
+  if (!archive || !Array.isArray(archive.apps)) return '';
+
+  const entry = archive.apps.find((item) => item?.id === app.id);
+  if (!entry || !Array.isArray(entry.releases) || !entry.releases.length) return '';
+
+  const releases = entry.releases
+    .filter((release) => release && typeof release === 'object')
+    .filter((release) => !isCurrentArchiveRelease(app, release));
+
+  if (!releases.length) return '';
+
+  const releaseCards = releases.map((release) => {
+    const name = typeof release.name === 'string' && release.name.trim()
+      ? release.name.trim()
+      : t('details.archiveVersion');
+    const dateLabel = typeof release.releaseDate === 'string' && release.releaseDate
+      ? formatDate(release.releaseDate)
+      : '';
+
+    const platformVersions = release.platformVersions &&
+      typeof release.platformVersions === 'object' &&
+      !Array.isArray(release.platformVersions)
+      ? ['android', 'windows']
+          .filter((platform) =>
+            typeof release.platformVersions[platform] === 'string' &&
+            release.platformVersions[platform].trim()
+          )
+          .map((platform) =>
+            `<span class="archive-platform-version"><span>${escapeHtml(t(`platform.${platform}`))}</span><bdi dir="ltr" class="mono">v${escapeHtml(release.platformVersions[platform].replace(/^v(?=\d)/i, '').trim())}</bdi></span>`
+          )
+          .join('')
+      : '';
+
+    const assets = Array.isArray(release.assets)
+      ? release.assets.filter((asset) =>
+          asset &&
+          typeof asset === 'object' &&
+          typeof asset.downloadUrl === 'string' &&
+          isDirectReleaseUrl(asset.downloadUrl)
+        )
+      : [];
+
+    const assetLinks = assets.map((asset) => {
+      const platform = typeof asset.platform === 'string'
+        ? asset.platform.toLowerCase()
+        : '';
+      if (platform !== 'android' && platform !== 'windows' && platform !== 'linux') return '';
+
+      const fileName = typeof asset.fileName === 'string' && asset.fileName.trim()
+        ? asset.fileName.trim()
+        : t('details.archiveFile');
+      const fileSize = typeof asset.fileSize === 'string' && asset.fileSize.trim()
+        ? asset.fileSize.trim()
+        : '';
+      const platformLabel = t(`platform.${platform}`);
+      const ariaLabel = t('details.archiveDownloadAria', {
+        name,
+        platform: platformLabel,
+      });
+
+      return `<article class="archive-file archive-${escapeHtml(platform)}">
+        <div class="archive-file-info">
+          <span class="archive-platform">${platformIcon(platform)}<span>${escapeHtml(platformLabel)}</span></span>
+          <span class="archive-file-name mono" dir="ltr" title="${escapeHtml(fileName)}">${escapeHtml(fileName)}</span>
+          ${fileSize ? `<span class="archive-file-size">${escapeHtml(fileSize)}</span>` : ''}
+        </div>
+        <a class="btn btn-primary btn-download archive-download" href="${escapeHtml(asset.downloadUrl)}" download aria-label="${escapeHtml(ariaLabel)}">
+          ${ICONS.download}<span>${escapeHtml(t('details.archiveDownload'))}</span>
+        </a>
+      </article>`;
+    }).join('');
+
+    if (!assetLinks) return '';
+
+    return `<article class="archive-release">
+      <header class="archive-release-head">
+        <div>
+          <h3 dir="auto">${escapeHtml(name)}</h3>
+          ${dateLabel ? `<p class="archive-release-date">${escapeHtml(t('details.archivePublished', { date: dateLabel }))}</p>` : ''}
+        </div>
+        ${platformVersions ? `<div class="archive-platform-versions">${platformVersions}</div>` : ''}
+      </header>
+      <div class="archive-files">${assetLinks}</div>
+    </article>`;
+  }).join('');
+
+  if (!releaseCards) return '';
+
+  return `<section class="release-notes archive-section" aria-labelledby="archive-title">
+    <div class="release-notes-head">
+      <div>
+        <p class="eyebrow">${escapeHtml(t('details.archiveEyebrow'))}</p>
+        <h2 id="archive-title">${escapeHtml(t('details.archiveTitle'))}</h2>
+      </div>
+    </div>
+    <div class="archive-releases">${releaseCards}</div>
+  </section>`;
+}
+
 function relatedSection(app, apps) {
   const platforms = appPlatforms(app);
   const related = apps
@@ -469,7 +625,7 @@ function closeLightbox() {
   lightboxTrigger = null;
 }
 
-function renderApp(app, apps) {
+function renderApp(app, apps, archive = null) {
   closeLightbox();
   const content = getAppContent(app);
   const multi = isMultiPlatformApp(app);
@@ -560,6 +716,8 @@ function renderApp(app, apps) {
 
     ${contentSections}
 
+    ${releaseArchiveSection(app, archive)}
+
     ${gallerySection(app)}
 
     ${relatedSection(app, apps)}
@@ -633,7 +791,10 @@ async function load() {
   }
 
   try {
-    const { apps } = await loadCatalog();
+    const [{ apps }, archive] = await Promise.all([
+      loadCatalog(),
+      loadReleaseArchive(),
+    ]);
     const app = getAppById(apps, id);
     if (!app) {
       renderNotFound();
@@ -641,9 +802,10 @@ async function load() {
     }
     state.apps = apps;
     state.app = app;
+    state.archive = archive;
     state.error = null;
     state.status = 'ready';
-    renderApp(app, apps);
+    renderApp(app, apps, archive);
   } catch (error) {
     console.error('[Madar] Failed to load release:', error);
     state.error = error;
@@ -653,7 +815,7 @@ async function load() {
 
 function handleLocaleChange() {
   if (state.status === 'ready' && state.app) {
-    renderApp(state.app, state.apps);
+    renderApp(state.app, state.apps, state.archive);
   } else if (state.status === 'not-found') {
     renderNotFound();
   } else if (state.status === 'error') {
