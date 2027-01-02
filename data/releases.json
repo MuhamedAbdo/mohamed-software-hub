@@ -1,0 +1,35 @@
+{
+  "apps": [
+    {
+      "id": "cmd_ultimate_reference",
+      "releases": [],
+      "repository": "MuhamedAbdo/mohamed-software-hub",
+      "tagPrefix": "cmd-ultimate-v"
+    },
+    {
+      "id": "zaad",
+      "releases": [],
+      "repository": "MuhamedAbdo/mohamed-software-hub",
+      "tagPrefix": "zaad-v"
+    },
+    {
+      "id": "veyra",
+      "releases": [],
+      "repository": "MuhamedAbdo/mohamed-software-hub",
+      "tagPrefix": "veyra-v"
+    },
+    {
+      "id": "smart_sheet",
+      "releases": [],
+      "repository": "MuhamedAbdo/mohamed-software-hub",
+      "tagPrefix": "smart-sheet-v"
+    },
+    {
+      "id": "english_idioms",
+      "releases": [],
+      "repository": "MuhamedAbdo/mohamed-software-hub",
+      "tagPrefix": "english-idioms-v"
+    }
+  ],
+  "schemaVersion": 1
+}

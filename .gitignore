@@ -42,3 +42,7 @@ node_modules/
 *.tar.gz
 *.tar.xz
 *.tgz
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]

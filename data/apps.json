@@ -10,6 +10,11 @@
       "name": "CMD Ultimate",
       "description": "CMD Ultimate — تطبيق تعليمي عملي لإتقان أوامر سطر الأوامر (CMD) وPowerShell وGit من خلال التعلم التفاعلي. يجمع 194 أمرًا موزعة على 9 فئات، و6 مسارات عمل لـ Git، وبطاقات تعليمية، واختبارات تفاعلية، وأدلة عملية لحل مشكلات ويندوز، مع واجهة عربية وإنجليزية ووضعين فاتح وداكن. متاح لمنصتي Android وWindows.",
       "icon": "assets/icons/app-cmd-ultimate.png",
+      "releaseArchive": {
+        "repository": "MuhamedAbdo/mohamed-software-hub",
+        "tagPrefix": "cmd-ultimate-v",
+        "currentReleaseTag": "cmd-ultimate-v1.0.0"
+      },
       "demo": false,
       "comingSoon": false,
       "localized": {
@@ -81,6 +86,11 @@
       "name": "زاد",
       "description": "زاد — مواقيتك وقرآنك ومكتبتك الإسلامية في تطبيق واحد. تطبيق إسلامي شامل يجمع مواقيت الصلاة والأذان، والمصحف كاملًا مع التفسير، والحديث والفقه والأذكار والموسوعة الإسلامية، بواجهة عربية بالكامل، ومتاح لمنصتي Android وWindows.",
       "icon": "assets/icons/app-zaad.png",
+      "releaseArchive": {
+        "repository": "MuhamedAbdo/mohamed-software-hub",
+        "tagPrefix": "zaad-v",
+        "currentReleaseTag": "zaad-v1.3.0"
+      },
       "demo": false,
       "comingSoon": false,
       "localized": {
@@ -266,6 +276,11 @@
       "name": "Veyra",
       "description": "Veyra هو مشغل وسائط محلي لنظامي Android وWindows، يوفر تجربة سلسة لتشغيل ملفات الفيديو والصوت، مع إمكانية استعادة جلسات التشغيل السابقة ومجموعة من أدوات التحكم المريحة.",
       "icon": "assets/icons/app-veyra.png",
+      "releaseArchive": {
+        "repository": "MuhamedAbdo/mohamed-software-hub",
+        "tagPrefix": "veyra-v",
+        "currentReleaseTag": "veyra-v1.0.0"
+      },
       "demo": false,
       "comingSoon": false,
       "localized": {
@@ -337,6 +352,11 @@
       "name": "Smart Sheet",
       "description": "Smart Sheet - An Integrated Factory Management System. Smarter Management. Clearer Insights. Better Organized Operations.",
       "icon": "assets/icons/app-smart-sheet.png",
+      "releaseArchive": {
+        "repository": "MuhamedAbdo/mohamed-software-hub",
+        "tagPrefix": "smart-sheet-v",
+        "currentReleaseTag": "smart-sheet-v1.0.0"
+      },
       "demo": false,
       "comingSoon": false,
       "localized": {
@@ -578,6 +598,11 @@
       "name": "English Idioms",
       "description": "Learn more than 1,500 English idioms with Arabic meanings, explanations, and practical examples. Includes 16 categories, pronunciation, smart Arabic/English search, favorites, offline access, and AI-powered idiom generation.",
       "icon": "assets/icons/english-idioms.png",
+      "releaseArchive": {
+        "repository": "MuhamedAbdo/mohamed-software-hub",
+        "tagPrefix": "english-idioms-v",
+        "currentReleaseTag": "english-idioms-v1.0.0"
+      },
       "demo": false,
       "comingSoon": false,
       "localized": {
