@@ -333,6 +333,76 @@
       ]
     },
     {
+      "id": "smart_sheet",
+      "name": "Smart Sheet",
+      "description": "Smart Sheet - An Integrated Factory Management System. Smarter Management. Clearer Insights. Better Organized Operations.",
+      "icon": "assets/icons/app-smart-sheet.png",
+      "demo": false,
+      "comingSoon": false,
+      "localized": {
+        "ar": {
+          "name": "Smart Sheet",
+          "description": "Smart Sheet – نظام متكامل لإدارة المصانع والأقسام التشغيلية.\n\nحوّل إدارة مصنعك من الإجراءات المتفرقة والسجلات التقليدية إلى منظومة رقمية متكاملة تجمع بيانات المصنع وأقسامه وموظفيه وعملياته في مكان واحد.\n\nيساعد Smart Sheet على تنظيم العمل اليومي، وتحسين تدفق المعلومات بين الأقسام، وتوفير رؤية أوضح للإدارة.",
+          "interfaceNote": "حزمة Android هي com.muhamed.smart_sheet. الإصدار الحالي 1.0.0 برمز إصدار Android هو 3.",
+          "highlights": [
+            "إدارة عدة مصانع من خلال منظومة واحدة مع فصل بيانات كل مصنع.",
+            "إدارة الأقسام والعمليات التشغيلية.",
+            "إدارة المستخدمين والأدوار والصلاحيات.",
+            "إدارة العملاء والأصناف والمنتجات.",
+            "إدارة العاملين وربطهم بالأقسام والمهام.",
+            "تسجيل ومتابعة الحركات والعمليات.",
+            "التقارير ومتابعة بيانات العمل.",
+            "الإشعارات ومتابعة المستجدات.",
+            "تطبيقات Android وWindows."
+          ],
+          "platforms": {
+            "android": "تطبيق Android لإدارة المصانع والأقسام التشغيلية. الإصدار 1.0.0 (versionCode 3)، والحزمة com.muhamed.smart_sheet.",
+            "windows": "تطبيق Windows لإدارة المصانع والأقسام التشغيلية. الإصدار 1.0.0."
+          }
+        },
+        "en": {
+          "name": "Smart Sheet",
+          "description": "Smart Sheet – An Integrated Factory Management System\n\nTransform factory management from scattered procedures and traditional records into an integrated digital environment that brings factory data, departments, employees, and operations together in one place.\n\nSmart Sheet is designed to organize daily operations, improve information flow between departments, and provide management with a clearer view of business activities.",
+          "interfaceNote": "The Android package name is com.muhamed.smart_sheet. The current release is 1.0.0 with Android version code 3.",
+          "highlights": [
+            "Multi-factory management with data separation.",
+            "Department and operational management.",
+            "User accounts, roles, and permissions.",
+            "Customer management.",
+            "Items and products management.",
+            "Workforce management.",
+            "Operations and movements tracking.",
+            "Reports and operational monitoring.",
+            "Notifications.",
+            "Android and Windows applications."
+          ],
+          "platforms": {
+            "android": "Android application for factory and operational department management. Version 1.0.0 (versionCode 3), package com.muhamed.smart_sheet.",
+            "windows": "Windows application for factory and operational department management. Version 1.0.0."
+          }
+        }
+      },
+      "gallery": [],
+      "platforms": [
+        {
+          "platform": "android",
+          "version": "1.0.0",
+          "releaseDate": "2027-01-02",
+          "fileSize": "104.4 MB",
+          "fileName": "Smart_Sheet_Android_v1.0.0.apk",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/smart-sheet-v1.0.0/Smart_Sheet_Android_v1.0.0.apk"
+        },
+        {
+          "platform": "windows",
+          "version": "1.0.0",
+          "releaseDate": "2027-01-02",
+          "fileSize": "18.1 MB",
+          "fileName": "Smart_Sheet_Windows_v1.0.0_Setup.exe",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/smart-sheet-v1.0.0/Smart_Sheet_Windows_v1.0.0_Setup.exe"
+        }
+      ]
+    },
+    {
       "id": "deskflow",
       "name": "DeskFlow",
       "description": "A keyboard-first workspace launcher that keeps your files, notes, and daily shortcuts one keystroke away.",
