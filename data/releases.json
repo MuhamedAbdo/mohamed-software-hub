@@ -14,7 +14,38 @@
     },
     {
       "id": "veyra",
-      "releases": [],
+      "releases": [
+        {
+          "assets": [
+            {
+              "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/veyra-v1.0.0/Veyra_Android_v1.0.0.apk",
+              "fileName": "Veyra_Android_v1.0.0.apk",
+              "fileSize": "105.9 MB",
+              "format": "apk",
+              "platform": "android",
+              "sha256": "c3bdf69e06994a7bd0c53cc06a8ac8be607b27a3b14744f593906dcedfc2c553",
+              "sizeBytes": 111032977
+            },
+            {
+              "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/veyra-v1.0.0/Veyra_Setup_1.0.0.exe",
+              "fileName": "Veyra_Setup_1.0.0.exe",
+              "fileSize": "28.0 MB",
+              "format": "exe",
+              "platform": "windows",
+              "sha256": "3c42b182bde42208ce98b2b8417e134676ca30e194cfe4ce198f09ffe36e391e",
+              "sizeBytes": 29384904
+            }
+          ],
+          "name": "Veyra 1.0.0",
+          "platformVersions": {
+            "android": "1.0.0",
+            "windows": "1.0.0"
+          },
+          "publishedAt": "2027-01-01T21:58:33Z",
+          "releaseDate": "2027-01-01",
+          "tag": "veyra-v1.0.0"
+        }
+      ],
       "repository": "MuhamedAbdo/mohamed-software-hub",
       "tagPrefix": "veyra-v"
     },

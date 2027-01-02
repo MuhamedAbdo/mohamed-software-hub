@@ -279,7 +279,7 @@
       "releaseArchive": {
         "repository": "MuhamedAbdo/mohamed-software-hub",
         "tagPrefix": "veyra-v",
-        "currentReleaseTag": "veyra-v1.0.0"
+        "currentReleaseTag": "veyra-v1.0.1"
       },
       "demo": false,
       "comingSoon": false,
@@ -299,8 +299,8 @@
             "دعم Wi-Fi Direct."
           ],
           "platforms": {
-            "android": "مشغل وسائط محلي يدعم تشغيل الفيديو والصوت. الإصدار 1.0.0، والحزمة com.muhamed.veyra، مع تشغيل الصوت في الخلفية.",
-            "windows": "مشغل وسائط محلي لنظام Windows 64-bit، الإصدار 1.0.0، مع سلوك نسخة واحدة، وربط ملفات الوسائط، ودعم فتح الملفات عبر Open With."
+            "android": "مشغل وسائط محلي يدعم تشغيل الفيديو والصوت. الإصدار 1.0.1، والحزمة com.muhamed.veyra، مع تشغيل الصوت في الخلفية، وتحسينات التكبير والتصغير للفيديو وتعديل أحجام أيقونات التحكم.",
+            "windows": "مشغل وسائط محلي لنظام Windows 64-bit، الإصدار 1.0.1، مع سلوك نسخة واحدة، وربط ملفات الوسائط، ودعم فتح الملفات عبر Open With، وتحسينات التكبير والتصغير للفيديو وتعديل أحجام أيقونات التحكم."
           }
         },
         "en": {
@@ -318,8 +318,8 @@
             "Wi-Fi Direct functionality."
           ],
           "platforms": {
-            "android": "A local media player for video and audio playback. Version 1.0.0, package com.muhamed.veyra, with background audio playback.",
-            "windows": "A 64-bit Windows local media player, version 1.0.0, with single-instance behavior, media file associations, and support for opening files through Windows Open With."
+            "android": "A local media player for video and audio playback. Version 1.0.1, package com.muhamed.veyra, with background audio playback, improved video zoom controls, and adjusted control icon sizes.",
+            "windows": "A 64-bit Windows local media player, version 1.0.1, with single-instance behavior, media file associations, support for opening files through Windows Open With, improved video zoom controls, and adjusted control icon sizes."
           }
         }
       },
@@ -327,23 +327,23 @@
       "platforms": [
         {
           "platform": "android",
-          "version": "1.0.0",
-          "releaseDate": "2027-01-01",
-          "fileSize": "105.9 MB",
-          "sizeBytes": 111032977,
-          "fileName": "Veyra_Android_v1.0.0.apk",
-          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/veyra-v1.0.0/Veyra_Android_v1.0.0.apk",
-          "sha256": "C3BDF69E06994A7BD0C53CC06A8AC8BE607B27A3B14744F593906DCEDFC2C553"
+          "version": "1.0.1",
+          "releaseDate": "2027-01-02",
+          "fileSize": "106 MB",
+          "sizeBytes": 111049365,
+          "fileName": "Veyra_Android_v1.0.1.apk",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/veyra-v1.0.1/Veyra_Android_v1.0.1.apk",
+          "sha256": "1B490650C7F9D78B57AAE2ED3158D77EC54D9540ED19394CAE7DF18946B520E9"
         },
         {
           "platform": "windows",
-          "version": "1.0.0",
-          "releaseDate": "2027-01-01",
+          "version": "1.0.1",
+          "releaseDate": "2027-01-02",
           "fileSize": "28.0 MB",
-          "sizeBytes": 29384904,
-          "fileName": "Veyra_Setup_1.0.0.exe",
-          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/veyra-v1.0.0/Veyra_Setup_1.0.0.exe",
-          "sha256": "3C42B182BDE42208CE98B2B8417E134676CA30E194CFE4CE198F09FFE36E391E"
+          "sizeBytes": 29373399,
+          "fileName": "Veyra_Setup_1.0.1.exe",
+          "downloadUrl": "https://github.com/MuhamedAbdo/mohamed-software-hub/releases/download/veyra-v1.0.1/Veyra_Setup_1.0.1.exe",
+          "sha256": "5D3083EBFE680B7511782E757FD874C641A5D62818FCF4E9D7558A4CC0D55967"
         }
       ]
     },
